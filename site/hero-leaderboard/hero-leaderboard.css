@@ -1,0 +1,36 @@
+/* Leaderboard variant of the hero case-file card. Reuses .ds-casefile, .ds-casefile-top,
+   .ds-file-foot and .ds-mono from the site stylesheet; only adds what the table needs. */
+.ds-lb-head { text-align: center; padding: 26px 0 18px; }
+.ds-lb-head p { margin: 0; font-size: 9px; letter-spacing: .15em; }
+.ds-lb-head h2 { font: 36px/1.05 "Instrument Serif", Georgia, serif; margin: 8px 0 0; }
+
+.ds-lb-rows { list-style: none; margin: 0; padding: 0; border-top: 1px solid #222; }
+.ds-lb-rows li {
+  display: grid;
+  grid-template-columns: 26px minmax(0, 1fr) 30% 52px;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 0;
+  border-bottom: 1px solid #ccc;
+  font-size: 12px;
+}
+.ds-lb-rank { color: #777; font-size: 9px; }
+.ds-lb-model { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ds-lb-bar { height: 6px; background: #ddd; }
+.ds-lb-bar span { display: block; height: 100%; background: #111; }
+.ds-lb-score {
+  text-align: right;
+  font-family: "Geist Mono", monospace;
+  font-variant-numeric: tabular-nums;
+  font-weight: 500;
+}
+.ds-lb-rows li:first-child .ds-lb-score { font-weight: 600; }
+
+.ds-lb .ds-file-foot { gap: 16px; }
+.ds-lb-scope { color: #555; font-size: 8px; line-height: 1.5; }
+.ds-lb-link { color: #111; font-size: 8px; white-space: nowrap; text-decoration: none; border-bottom: 1px solid #111; }
+
+@media (max-width: 560px) {
+  .ds-lb-rows li { grid-template-columns: 22px minmax(0, 1fr) 46px; }
+  .ds-lb-bar { display: none; }
+}
