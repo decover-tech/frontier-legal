@@ -2,7 +2,7 @@
 
 Scoring follows the October 2026 leaderboard conventions: rewards are deterministic verifier
 scores; provider/transport errors, output-token exhaustion and budget/wall-clock aborts are
-unscored (never zero); every scored zero is kept. The composite weights the 19 task means
+unscored (never zero); every scored zero is kept. The composite weights the task means
 equally and needs at least one scored run per task. The strict composite counts unscored
 episodes as zero, so a model cannot gain from failing to finish.
 """
@@ -10,7 +10,7 @@ import argparse, csv, json, random, statistics
 from pathlib import Path
 
 from tools.rlvr.environment import ROOT
-from .run import MODELS, LABELS, TASKS, read_episode
+from .run import LABELS, read_episode, selection
 
 TOKEN_LIMIT = {'episode_output_token_limit', 'EPISODE_OUTPUT_TOKEN_LIMIT'}
 
@@ -37,16 +37,17 @@ def steps(directory, r):
 
 def summarize(out):
     skills = {row['task_id']: row['skill'] for row in json.loads((ROOT / 'benchmark/litigation_skills/registry.json').read_text())}
+    selected, tasks = selection(out)
     rows = []
     aborted = {a.split(':')[0] for a in json.loads((out / 'state.json').read_text()).get('aborted', [])}
-    for model in MODELS:
-        for task in TASKS:
+    for model in selected:
+        for task in tasks:
             for d in sorted((out / 'episodes' / model / task).glob('run*')):
                 r = read_episode(d)
                 if r is None and f'{model}|{task}|{d.name[3:]}' not in aborted:
                     continue  # still running
                 reward, status = classify(r)
-                rows.append({'model': model, 'label': LABELS[model], 'task_id': task, 'skill': skills[task],
+                rows.append({'model': model, 'label': LABELS.get(model, model), 'task_id': task, 'skill': skills[task],
                              'run': int(d.name[3:]), 'status': status, 'reward': reward,
                              'terminal_error': (r or {}).get('result', {}) and ((r.get('result') or {}).get('error') or ','.join((r.get('result') or {}).get('failure_codes') or [])) or None,
                              'passed': bool(r and (r.get('result') or {}).get('passed') or (r and (r.get('result') or {}).get('success'))),
@@ -54,10 +55,10 @@ def summarize(out):
                              'cost_complete': bool(r) and r.get('reported_cost_usd') is not None,
                              'output_tokens': (r or {}).get('reported_output_tokens'), 'steps': steps(d, r)})
     models = []
-    for model in MODELS:
+    for model in selected:
         mine = [x for x in rows if x['model'] == model]
         per_task, sds, strict = {}, [], []
-        for task in TASKS:
+        for task in tasks:
             ep = [x for x in mine if x['task_id'] == task]
             scored = [x['reward'] for x in ep if x['reward'] is not None]
             per_task[task] = {'mean': statistics.mean(scored) if scored else None, 'scored': len(scored), 'episodes': len(ep),
@@ -67,12 +68,12 @@ def summarize(out):
         means = [v['mean'] for v in per_task.values()]
         observed = [m for m in means if m is not None]
         scored_rewards = [x['reward'] for x in mine if x['reward'] is not None]
-        models.append({'model': model, 'label': LABELS[model], 'openrouter_id': MODELS[model],
+        models.append({'model': model, 'label': LABELS.get(model, model), 'openrouter_id': selected[model],
                        'episodes': len(mine), 'scored': len(scored_rewards),
                        'unscored_by_status': {s: sum(x['status'] == s for x in mine) for s in ('provider_error', 'output_token_limit', 'aborted') if any(x['status'] == s for x in mine)},
-                       'composite': statistics.mean(means) if observed and len(observed) == len(TASKS) else None,
+                       'composite': statistics.mean(means) if observed and len(observed) == len(tasks) else None,
                        'observed_task_mean': statistics.mean(observed) if observed else None,
-                       'strict_composite': statistics.mean(strict) if len(strict) == len(TASKS) else None,
+                       'strict_composite': statistics.mean(strict) if len(strict) == len(tasks) else None,
                        'mean_task_sd': statistics.mean(sds) if sds else None,
                        'min_episode': min(scored_rewards) if scored_rewards else None,
                        'max_episode': max(scored_rewards) if scored_rewards else None,
@@ -83,20 +84,20 @@ def summarize(out):
                        'cost_per_episode_usd': round(sum(x['cost_usd'] for x in mine) / len(mine), 3) if mine else None,
                        'mean_steps': statistics.mean([x['steps'] for x in mine if x['steps'] is not None] or [0]),
                        'per_task': per_task})
-    for task in TASKS:
+    for task in tasks:
         best = max((m['per_task'][task]['mean'] for m in models if m['per_task'][task]['mean'] is not None), default=None)
         for m in models:
             if best is not None and m['per_task'][task]['mean'] == best: m['task_wins'] += 1
-    bootstrap(rows, models)
+    bootstrap(rows, models, tasks)
     models.sort(key=lambda m: -(m['strict_composite'] or 0))
     state = json.loads((out / 'state.json').read_text())
-    return rows, {'benchmark': 'Frontier Legal — Cascade Timber litigation skills (19 task families)', 'tasks': TASKS,
+    return rows, {'benchmark': f'Frontier Legal — Cascade Timber litigation skills ({len(tasks)} task families)', 'tasks': tasks,
                   'skills': skills, 'settings': state['settings'], 'started': state['started'], 'finished': state.get('finished'),
                   'budget_usd': state['budget_usd'], 'key_spend_usd': state.get('final_key_spend_usd'),
                   'runs_per_task': max((x['run'] for x in rows), default=0), 'models': models}
 
 
-def bootstrap(rows, models, draws=10000, seed=7):
+def bootstrap(rows, models, tasks, draws=10000, seed=7):
     """Two-level bootstrap of the strict composite: resample tasks, then runs within each task.
     Adds a 95% interval per model and pairwise gap intervals (same draws for every model)."""
     by = {}
@@ -105,7 +106,7 @@ def bootstrap(rows, models, draws=10000, seed=7):
     rng = random.Random(seed); keys = [m['model'] for m in models]
     samples = {k: [] for k in keys}
     for _ in range(draws):
-        picked = [rng.choice(TASKS) for _ in TASKS]
+        picked = [rng.choice(tasks) for _ in tasks]
         for k in keys:
             samples[k].append(statistics.mean(statistics.mean(rng.choices(by[k][t], k=len(by[k][t]))) for t in picked))
     ci = lambda xs: (sorted(xs)[int(0.025 * draws)], sorted(xs)[int(0.975 * draws) - 1])
@@ -151,9 +152,9 @@ def markdown(summary):
     lines += ['', '## Method', '',
               f"- Settings: reasoning effort `{s['settings']['reasoning_effort']}`, {s['settings']['max_output_tokens']:,} output tokens per request, "
               f"{s['settings']['episode_output_tokens']:,} per episode, provider fallbacks disabled, fresh context per episode, all via OpenRouter.",
-              '- **Strict composite** equally weights the 19 task means and counts unscored episodes (provider errors, output-token exhaustion, aborts) as 0. '
+              f"- **Strict composite** equally weights the {len(s['tasks'])} task means and counts unscored episodes (provider errors, output-token exhaustion, aborts) as 0. "
               '**Composite** follows the October convention: unscored episodes are excluded, and it is N/A unless every task has a scored run.',
-              '- The 95% CI is a two-level bootstrap (resample the 19 tasks, then runs within each task; 10,000 draws, seed 7). It reflects task and run sampling within this one matter only.',
+              f"- The 95% CI is a two-level bootstrap (resample the {len(s['tasks'])} tasks, then runs within each task; 10,000 draws, seed 7). It reflects task and run sampling within this one matter only.",
               '- Step limits are the committed per-task limits (120 actions; 80 for CTH-LIT-09 preservation). The October 2026 leaderboard allowed 300 actions on a different 10-task set, so scores are not directly comparable with it.',
               '- Mean task SD averages within-task sample standard deviations; with few runs per task it is a rough variability signal, not a confidence interval.',
               '- A schema-invalid final submission (for example, a citation quote under the schema minimum of 20 characters) scores 0 for the whole episode, as the task contract states; these are counted separately.',

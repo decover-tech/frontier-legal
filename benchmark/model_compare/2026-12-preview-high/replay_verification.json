@@ -1,0 +1,11 @@
+{
+  "replayed_episodes": 43,
+  "failed_episodes": 0,
+  "replayed_transitions": 3235,
+  "api_calls": 0,
+  "failures": [],
+  "skipped_unscored_provider_errors": [
+    "episodes/gemini-4-carbon/CTH-LIT-13/run1/077bf884-df55-44b3-a259-c83b87333c70",
+    "episodes/gemini-4-carbon/CTH-LIT-16/run2/d9d549db-3b40-4026-b1a2-8f0542335029"
+  ]
+}
