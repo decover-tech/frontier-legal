@@ -1,7 +1,7 @@
 {
-  "replayed_episodes": 43,
+  "replayed_episodes": 52,
   "failed_episodes": 0,
-  "replayed_transitions": 3235,
+  "replayed_transitions": 4002,
   "api_calls": 0,
   "failures": [],
   "skipped_unscored_provider_errors": [

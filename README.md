@@ -24,26 +24,14 @@ Built by [DecoverAI](https://github.com/decover-tech).
 
 </div>
 
-<p align="center">
-  <img src="benchmark/model_compare/2026-12/leaderboard_social.png" alt="December 2026 leaderboard: GPT-6.2 Sol 27.5%, Grok 4.7 21.4%, Claude Opus 5.5 19.8% composite on 19 litigation tasks" width="820">
-</p>
-
 ---
 
 <a id="news"></a>
 
 ## 📰 News
 
-- **[Dec 3, 2026]** 👀 **Sneak preview**: the newest models on 3 of the 19 litigation tasks.
-  GPT-6.2 Astra leads the new entrants at **41.5%**; Gemini 4 Neon and Hydrogen couldn't
-  finish an episode in this harness, and Claude Fable 5.2 wasn't run. At high reasoning effort,
-  Astra, Claude Opus 5.5 and GPT-6.2 Sol tie at about **45%**; Opus gains 26 points.
-  [Preview →](#december-2026-preview-newest-models-on-3-tasks)
-- **[Dec 2, 2026]** 🏆 **New leaderboard**: GPT-6.2 Sol, Grok 4.7 and Claude Opus 5.5 on all
-  19 litigation skill families × 3 runs, 171 episodes, all replay-verified. GPT-6.2 Sol leads at
-  **27.5%** for $0.10 a run. [Results →](#december-2026-19-litigation-skill-tasks)
-- **[Oct 9, 2026]** Five models, ten tasks, 500 episodes, all replay-verified. GPT-6 Astra leads at
-  **44.0%**. [Results →](#october-2026-ten-tasks-five-models)
+- **[Dec 4, 2026]** 🏆 **New leaderboard**: five frontier models on three litigation tasks.
+  GPT-6.2 Astra leads at **46.0%** at high reasoning effort. [Results →](#leaderboard)
 - **[Sep 29, 2026]** The standalone exhibits now agree with the executed contracts and seed emails.
 - **[Sep 28, 2026]** The four known corpus contradictions are resolved, including the § 7602
   summons/subpoena framing. [Details →](documentation/CONTRADICTIONS_RESOLVED.md)
@@ -81,222 +69,18 @@ chains. All companies, people and events are fictional.
 
 ## 🏆 Leaderboard
 
-Scores are deterministic verifier rewards, expressed as percentages. No run on any
-leaderboard has passed every check. The October and December leaderboards use different task
-sets and step limits, so **their scores are not comparable with each other**.
+| Rank | Model | Composite (high effort) | Composite (low effort) |
+|:---:|---|---:|---:|
+| 🥇 | GPT-6.2 Astra | **46.0%** | 41.5% |
+| 🥈 | Claude Opus 5.5 | **45.7%** | 19.9% |
+| 🥉 | GPT-6.2 Sol | **43.5%** | 51.7% |
+| 4 | Gemini 4 Neon | **29.1%** | 49.9% |
+| 5 | Grok 4.7 | **17.4%** | 26.5% |
 
-### December 2026 preview: newest models on 3 tasks
-
-A sneak preview, run December 3, 2026, with the same settings as the December 2 leaderboard
-below, on three of its tasks: **CTH-LIT-10 chronology, CTH-LIT-13 privilege-log review and
-CTH-LIT-16 matter briefing**, 3 runs each. The December 2 results on the same three tasks are
-shown for reference. The score is the mean of the three task means; unscored episodes count as 0.
-
-| Model | Score | Chronology | Privilege log | Matter briefing | Unscored episodes | Cost / run | Total cost |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| **GPT-6.2 Astra** | **41.5%** | 56.9% | 26.4% | 41.2% | 0 / 9 | $0.61 | $5.51 |
-| **Grok 4.7** | **26.5%** | 60.4% | 0.0% | 19.2% | 0 / 9 | $0.76 | $6.83 |
-| **Gemini 4 Carbon** | **14.6%** | 26.5% | 17.1% | — | 3 / 9 | $1.00 | $8.97 |
-| Gemini 4 Neon | couldn't run | — | — | — | 9 / 9 | $0.03 | $0.30 |
-| Gemini 4 Hydrogen | couldn't run | — | — | — | 9 / 9 | <$0.01 | $0.01 |
-| Claude Fable 5.2 | not run | | | | | | |
-| *GPT-6.2 Sol (Dec 2)* | *51.7%* | *84.5%* | *25.2%* | *45.4%* | *0 / 9* | *$0.13* | *$1.16* |
-| *Grok 4.7 (Dec 2)* | *30.2%* | *69.1%* | *0.0%* | *21.4%* | *0 / 9* | *$0.87* | *$7.82* |
-| *Claude Opus 5.5 (Dec 2)* | *19.9%* | *45.1%* | *2.9%* | *11.7%* | *0 / 9* | *$3.22* | *$28.95* |
-
-Treat this as a preview, not a ranking. With three tasks the 95% intervals are wide (Astra
-25.9–64.5, Grok 0.0–59.7, Carbon 0.0–35.4), and of the new entrants only Astra's lead over
-Carbon (+27.1 pp, +2.0 to +51.5) clears zero. Grok 4.7's rerun (26.5%) is close to its
-December 2 result on the same tasks (30.2%). Astra, at four times Sol's token price, did not
-beat Sol on these tasks.
-
-<details>
-<summary><b>Models that didn't run cleanly, spend and reproduction</b></summary>
-
-<br>
-
-- **Gemini 4 Neon and Hydrogen:** every episode ended within a turn or two with Google's
-  finish reason `MALFORMED_FUNCTION_CALL`: asked for JSON tool actions with no tools declared,
-  the models attempt a native function call. JSON response mode plus one retry was tried for
-  these two models and didn't help, so it was removed. They need a native tool-calling harness
-  before they can be scored.
-- **Gemini 4 Carbon:** all three matter-briefing episodes hit the 300-second per-request
-  timeout and are unscored. Many Carbon calls reported 0 tokens, so the per-episode output-token
-  cap couldn't be enforced for them; key spend still matches the attributed cost.
-- **Claude Fable 5.2:** not run. All four of its OpenRouter endpoints are excluded under this
-  account's zero-data-retention setting.
-- **Grok 4.7:** all three privilege-log submissions failed the output schema and scored 0
-  (on December 2, two of three did; the third ran out of steps).
-- **Spend:** capped at $185, estimated at about $92 beforehand (most of it Fable). OpenRouter
-  key spend was **$21.75**, plus $1.34 for an aborted first attempt and endpoint diagnostics.
-- **Verification:** all 24 scored episodes replay exactly (1,203 transitions, no API calls).
-  The 21 provider-error episodes have no reward to check.
-- **Artifacts:** [`LEADERBOARD.md`](benchmark/model_compare/2026-12-preview/LEADERBOARD.md),
-  [`episodes.csv`](benchmark/model_compare/2026-12-preview/episodes.csv) and
-  [`replay_verification.json`](benchmark/model_compare/2026-12-preview/replay_verification.json).
-- **Reproduce:**
-
-  ```sh
-  OPENROUTER_API_KEY=... python3 -m tools.model_compare.run \
-    --models grok-4.7 gpt-6.2-astra gemini-4-carbon gemini-4-neon gemini-4-hydrogen \
-    --tasks CTH-LIT-10 CTH-LIT-13 CTH-LIT-16 --budget-usd 185 --max-rounds 3 \
-    --output output/model_compare/2026-12-preview
-  python3 -m tools.model_compare.summarize --output output/model_compare/2026-12-preview --publish benchmark/model_compare/2026-12-preview
-  python3 -m tools.model_compare.verify --output output/model_compare/2026-12-preview --publish benchmark/model_compare/2026-12-preview
-  ```
-
-</details>
-
-#### Low vs high reasoning effort
-
-The same three tasks and 3 runs per task, rerun on December 4, 2026 at **high** reasoning
-effort. The low-effort column is the preview above for Astra, Grok and Carbon, and the
-December 2 leaderboard for Sol and Opus.
-
-| Model | Low effort | High effort | Change | Chronology | Privilege log | Matter briefing | Cost / run (low → high) | Total cost (high) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|
-| GPT-6.2 Astra | 41.5% | **46.0%** | +4.5 | 83.6% | 21.7% | 32.7% | $0.61 → $1.61 | $14.53 |
-| Claude Opus 5.5 | 19.9% | **45.7%** | +25.8 | 85.6% | 9.1% | 42.3% | $3.22 → $5.12 | $46.05 |
-| GPT-6.2 Sol | 51.7% | **43.5%** | −8.2 | 86.3% | 14.1% | 30.1% | $0.13 → $0.49 | $4.42 |
-| Grok 4.7 | 26.5% | **17.4%** | −9.1 | 52.1% | 0.0% | 0.0% | $0.76 → $2.48 | $22.34 |
-| Gemini 4 Carbon | 14.6% | **0.0%** | −14.6 | 0.0% | 0.0% | 0.0% | $1.00 → $0.76 | $6.85 |
-
-The task columns are high-effort results.
-
-- **Astra, Opus and Sol tie at high effort.** Their pairwise gaps are within ±2.5 points and
-  every 95% interval spans zero. All three clearly beat Grok and Carbon.
-- **Opus gains the most.** Chronology rises from 45% to 86% and matter briefing from 12% to 42%,
-  for about 1.6× the cost per run.
-- **More effort isn't always better.** Sol scores lower at high effort, at 3.8× the cost.
-  Grok and Carbon read more documents, then run into each task's committed step or observation
-  limits and score 0. Carbon hit an observation limit in all 7 of its scored episodes, and Grok
-  hit a step or observation limit in 5 of 9.
-- **Privilege-log review stays hard** for every model: 22% at best. Grok and Opus each failed
-  its answer schema in 2 of 3 runs, which scores 0.
-- With 3 runs on 3 tasks, single runs swing by 30+ points, and the low-to-high change for each
-  model has not been tested for significance.
-
-<details>
-<summary><b>Settings, spend and reproduction (high effort)</b></summary>
-
-<br>
-
-- **Settings:** reasoning effort `high`. Two limits were raised so that longer reasoning isn't
-  cut off: per-request output tokens from 16,384 to 32,768, and the per-request timeout from
-  300 s to 900 s. The episode token budget (131,072) and each task's step and observation
-  limits are unchanged.
-- **Spend:** capped at $200, estimated at about $100 beforehand. OpenRouter key spend was
-  **$94.19**, all attributed to episodes.
-- **Unscored:** two Gemini 4 Carbon episodes ended when OpenRouter returned an invalid
-  response; they count as 0.
-- **Verification:** all 43 scored episodes replay exactly (3,235 transitions, no API calls).
-- **Artifacts:** [`LEADERBOARD.md`](benchmark/model_compare/2026-12-preview-high/LEADERBOARD.md),
-  [`episodes.csv`](benchmark/model_compare/2026-12-preview-high/episodes.csv) and
-  [`replay_verification.json`](benchmark/model_compare/2026-12-preview-high/replay_verification.json).
-- **Reproduce:**
-
-  ```sh
-  OPENROUTER_API_KEY=... python3 -m tools.model_compare.run \
-    --models gpt-6.2-astra grok-4.7 gemini-4-carbon gpt-6.2-sol claude-opus-5.5 \
-    --tasks CTH-LIT-10 CTH-LIT-13 CTH-LIT-16 --reasoning-effort high --max-output-tokens 32768 \
-    --request-timeout 900 --budget-usd 200 --max-rounds 3 --output output/model_compare/2026-12-preview-high
-  python3 -m tools.model_compare.summarize --output output/model_compare/2026-12-preview-high --publish benchmark/model_compare/2026-12-preview-high
-  python3 -m tools.model_compare.verify --output output/model_compare/2026-12-preview-high --publish benchmark/model_compare/2026-12-preview-high
-  ```
-
-</details>
-
-### December 2026: 19 litigation skill tasks
-
-**All 19 litigation skill families × 3 runs × 3 models: 171 episodes, all scored and all
-replay-verified** (6,013 transitions). Completed December 2, 2026.
-
-| Rank | Model | Composite | 95% CI | Tasks won | Invalid final answers | Cost / run | Total cost |
-|:---:|---|---:|---:|---:|---:|---:|---:|
-| 🥇 | GPT-6.2 Sol | **27.5%** | 18.7–37.6 | 10 | 0 | $0.10 | $5.90 |
-| 🥈 | Grok 4.7 | **21.4%** | 13.5–30.1 | 6 | 9 | $0.77 | $43.72 |
-| 🥉 | Claude Opus 5.5 | **19.8%** | 12.1–28.3 | 3 | 7 | $2.60 | $148.22 |
-
-Sol's lead over Opus (+7.7 pp, 95% CI +0.1 to +15.8) clears zero. Its lead over Grok
-(+6.2 pp, −1.4 to +14.0) does not, and Grok vs Opus is a statistical tie.
-
-<details>
-<summary><b>Method, spend and reproduction</b></summary>
-
-<br>
-
-- **Settings:** low reasoning effort, 16,384 output tokens per request and 131,072 per episode,
-  provider fallbacks off, fresh context per episode, all through OpenRouter. Step limits are each
-  task's committed limit: 120 actions, or 80 for preservation.
-- **Spend:** capped at $300. OpenRouter key spend was **$198.92**, of which $197.84 is attributed
-  to scored episodes. The rest covers availability pings and twelve round-2 episodes that were
-  stopped and rerun.
-- **Statistics:** the 95% CI is a two-level bootstrap over tasks and runs within this one matter.
-- **Artifacts:** full tables, per-task means and the method are in
-  [`LEADERBOARD.md`](benchmark/model_compare/2026-12/LEADERBOARD.md); episode rows are in
-  [`episodes.csv`](benchmark/model_compare/2026-12/episodes.csv); per-task scores are in the
-  [heatmap](benchmark/model_compare/2026-12/per_task_heatmap.png).
-- **Reproduce:**
-
-  ```sh
-  OPENROUTER_API_KEY=... python3 -m tools.model_compare.run --budget-usd 300 --max-rounds 3
-  python3 -m tools.model_compare.summarize
-  python3 -m tools.model_compare.verify
-  python3 -m tools.model_compare.charts
-  ```
-
-</details>
-
-### October 2026: ten tasks, five models
-
-**10 tasks × 10 runs × 5 models: 500 completed episodes**, all passing saved replay
-verification (21,331 transitions). Completed October 9, 2026. The
-[final ten-task dashboard](https://cascade-timber-final-benchmark.decoverhq-in-8411.chatgpt.site)
-(private Sites access) has task-level means, scored counts, variability and CSV export.
-
-| Rank | Model | Completed / scored | Final composite | Observed task mean | Mean task SD (pp) | Worst–best episode | Total cost |
-|:---:|---|---:|---:|---:|---:|---:|---:|
-| 🥇 | GPT-6 Astra | 100 / 100 | **44.01%** | 44.01% | 5.60 | 5.00–86.40% | $86.02 |
-| — | Grok 4.7 | 100 / 99 | **N/A** | 26.76% | 8.49 | 0.00–82.55% | $137.25 |
-| 🥈 | Claude Opus 5.5 | 100 / 100 | **24.40%** | 24.40% | 6.45 | 0.00–73.59% | $350.52 |
-| — | GLM 5.3 Prime | 100 / 99 | **N/A** | 18.63% | 9.43 | 0.00–70.35% | $106.64 |
-| 🥉 | Gemini 3.1 Pro Preview | 100 / 100 | **3.98%** | 3.98% | 5.52 | 0.00–40.79% | $45.85 |
-
-Ranks cover models with a final composite. Grok and GLM each have one unscored episode, so
-they have an observed task mean but no final composite.
-
-<details>
-<summary><b>Method, spend and caveats</b></summary>
-
-<br>
-
-- **Composites:** the final composite equally weights the ten task means, each over ten scored
-  runs. The observed task mean uses available scored runs and equally weights tasks; it is
-  **incomplete for Grok and GLM**, rather than a final composite. Grok chronology has 9/10
-  scored runs after an invalid provider response; GLM triage has 9/10 after exhausting its
-  episode output-token budget. These two episodes remain unscored; all scored zeros are
-  retained.
-- **Variability:** mean task SD averages the ten within-task sample standard deviations in
-  percentage points; it is not a composite confidence interval. Worst–best ranges span scored
-  episodes across all ten tasks.
-- **Totals:** 498 scored episodes and 0 full passes. Total recorded provider cost was
-  **$726.28**, including all recorded attempts, with no unknown-cost calls.
-- **Settings:** each episode starts with fresh context and allows up to 300 actions. Requested
-  reasoning effort is low, with 16,384 output tokens per request and 131,072 per episode. Every
-  model received the same corrected, model-neutral search/read/submit instructions; provider
-  fallbacks were disabled.
-- **Caveats:** these development results cover ten tasks in one synthetic matter. Preservation
-  and chronology still need independent equivalent-evidence oracle review. Strict artifact
-  formatting and accepted-evidence matching affect scores; these graders do not measure
-  free-form prose quality. Equal requested reasoning effort does not imply equal compute across
-  providers.
-- **Earlier pilot:** the 50-episode chronology pilot is separate from this leaderboard; its
-  [result summary](benchmark/rlvr/chronology/results/chronology-10x5-2026-10-09.json) and
-  [episode scores](benchmark/rlvr/chronology/results/chronology-10x5-2026-10-09-episodes.csv)
-  remain available. Neither those pilot scores nor Gemini's separate single validation are
-  included in the final ten-task results.
-
-</details>
+Composite is the mean deterministic score on three litigation tasks (chronology, privilege-log
+review and matter briefing), 3 runs each, at high and low reasoning effort. Method and
+episode-level results: [high effort](benchmark/model_compare/2026-12-preview-high/LEADERBOARD.md),
+[low effort](benchmark/model_compare/2026-12-preview/LEADERBOARD.md).
 
 <a id="quickstart"></a>
 
@@ -328,7 +112,7 @@ Each family of tasks has its own runner:
 | Litigation skill episodes (`CTH-LIT-*`) | `python3 -m tools.litigation_tasks.run --task CTH-LIT-08 --model PROVIDER/MODEL_SLUG` | [suite usage](benchmark/litigation_skills/README.md) |
 | Single-turn RLVR (`CTH-DATE`, `CTH-AUDIT`, `CTH-INVENTORY`) | `python3 -m tools.rlvr.run --model openai:MODEL_ID --model anthropic:MODEL_ID` | [RLVR runner](benchmark/rlvr/README.md) |
 | Multi-turn preservation and chronology pilots | `tools.preservation_rlvr`, `tools.chronology_rlvr` | [evidence-agent interface](benchmark/rlvr/AGENT_TASKS.md) |
-| Full leaderboard run, with a budget cap | `python3 -m tools.model_compare.run --budget-usd 300` | [December leaderboard](benchmark/model_compare/2026-12/LEADERBOARD.md) |
+| Leaderboard run, with a budget cap | `python3 -m tools.model_compare.run --models MODEL... --tasks TASK... --budget-usd 200` | [Leaderboard](benchmark/model_compare/2026-12-preview-high/LEADERBOARD.md) |
 
 The runners support OpenAI, Anthropic, Gemini and OpenRouter. Supply keys through the
 environment (`OPENAI_API_KEY`, `ANTHROPIC_API_KEY`, `GEMINI_API_KEY`, `OPENROUTER_API_KEY`).

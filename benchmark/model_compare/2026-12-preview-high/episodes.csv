@@ -44,3 +44,12 @@ claude-opus-5.5,Claude Opus 5.5,CTH-LIT-13,privilege-log-review,3,scored,0.27357
 claude-opus-5.5,Claude Opus 5.5,CTH-LIT-16,matter-briefing,1,scored,0.475,,False,3.524452,True,5383,30
 claude-opus-5.5,Claude Opus 5.5,CTH-LIT-16,matter-briefing,2,scored,0.43125,,False,4.027352,True,6331,33
 claude-opus-5.5,Claude Opus 5.5,CTH-LIT-16,matter-briefing,3,scored,0.3625,,False,3.94816,True,5682,30
+gemini-4-neon,Gemini 4 Neon,CTH-LIT-10,chronology,1,scored,0.866682417582,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,2.632844,True,82822,90
+gemini-4-neon,Gemini 4 Neon,CTH-LIT-10,chronology,2,scored,0.862396703297,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,2.672229,True,79584,97
+gemini-4-neon,Gemini 4 Neon,CTH-LIT-10,chronology,3,scored,0.887398901099,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,2.30518,True,61096,92
+gemini-4-neon,Gemini 4 Neon,CTH-LIT-13,privilege-log-review,1,scored,0.0,observation_budget_exceeded,False,1.805497,True,17325,89
+gemini-4-neon,Gemini 4 Neon,CTH-LIT-13,privilege-log-review,2,scored,0.0,observation_budget_exceeded,False,1.614985,True,15931,76
+gemini-4-neon,Gemini 4 Neon,CTH-LIT-13,privilege-log-review,3,scored,0.0,observation_budget_exceeded,False,1.544364,True,15258,81
+gemini-4-neon,Gemini 4 Neon,CTH-LIT-16,matter-briefing,1,scored,0.0,observation_budget_exceeded,False,1.528971,True,19543,80
+gemini-4-neon,Gemini 4 Neon,CTH-LIT-16,matter-briefing,2,scored,0.0,observation_budget_exceeded,False,1.680199,True,24136,85
+gemini-4-neon,Gemini 4 Neon,CTH-LIT-16,matter-briefing,3,scored,0.0,observation_budget_exceeded,False,1.396523,True,15554,77

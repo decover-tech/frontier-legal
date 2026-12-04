@@ -30,6 +30,9 @@ LABELS = {'grok-4.7': 'Grok 4.7', 'claude-opus-5.5': 'Claude Opus 5.5', 'gpt-6.2
           'gpt-6.2-astra': 'GPT-6.2 Astra', 'claude-fable-5.2': 'Claude Fable 5.2', 'gemini-4-neon': 'Gemini 4 Neon',
           'gemini-4-hydrogen': 'Gemini 4 Hydrogen', 'gemini-4-carbon': 'Gemini 4 Carbon'}
 DEFAULT_MODELS = ['grok-4.7', 'claude-opus-5.5', 'gpt-6.2-sol']
+# Models that only work with the episode actions declared as native tools; they always run
+# through tools.model_compare.native_tools, and state.json lists them under native_tools.
+NATIVE_TOOLS = {'gemini-4-neon'}
 TASKS = [f'CTH-LIT-{i:02d}' for i in range(1, 20)]
 LEGACY = {'CTH-LIT-09': 'tools.preservation_rlvr.run', 'CTH-LIT-10': 'tools.chronology_rlvr.run'}
 SETTINGS = {'reasoning_effort': 'low', 'max_output_tokens': 16384, 'episode_output_tokens': 131072,
@@ -59,12 +62,13 @@ def key_usage():
 
 
 def command(model, task, directory, s=SETTINGS):
+    wrap = [sys.executable, '-m', 'tools.model_compare.native_tools'] if model in NATIVE_TOOLS else [sys.executable, '-m']
     if task in LEGACY:
-        return [sys.executable, '-m', LEGACY[task], '--model', 'openrouter:' + MODELS[model], '--output-dir', str(directory),
+        return wrap + [LEGACY[task], '--model', 'openrouter:' + MODELS[model], '--output-dir', str(directory),
                 '--reasoning-effort', s['reasoning_effort'], '--max-output-tokens', str(s['max_output_tokens']),
                 '--episode-output-tokens', str(s['episode_output_tokens']), '--timeout', str(s['request_timeout_seconds']),
                 '--wall-timeout', str(s['request_timeout_seconds'])]
-    return [sys.executable, '-m', 'tools.litigation_tasks.run', '--task', task, '--model', MODELS[model],
+    return wrap + ['tools.litigation_tasks.run', '--task', task, '--model', MODELS[model],
             '--output', str(directory), '--reasoning-effort', s['reasoning_effort'],
             '--max-output-tokens', str(s['max_output_tokens']), '--episode-output-tokens', str(s['episode_output_tokens']),
             '--request-timeout', str(s['request_timeout_seconds'])]
@@ -119,6 +123,8 @@ def main(argv=None):
     if added:
         log(f'added to the stored selection: {added}')
     models, tasks = list(state['models']), state['tasks']
+    if NATIVE_TOOLS & set(models):
+        state['native_tools'] = sorted(NATIVE_TOOLS & set(models))
     state['budget_usd'] = args.budget_usd
     save = lambda: state_path.write_text(json.dumps(state, indent=2) + '\n')
     save()
