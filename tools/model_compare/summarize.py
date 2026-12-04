@@ -94,7 +94,8 @@ def summarize(out):
     return rows, {'benchmark': f'Frontier Legal — Cascade Timber litigation skills ({len(tasks)} task families)', 'tasks': tasks,
                   'skills': skills, 'settings': state['settings'], 'started': state['started'], 'finished': state.get('finished'),
                   'budget_usd': state['budget_usd'], 'key_spend_usd': state.get('final_key_spend_usd'),
-                  'runs_per_task': max((x['run'] for x in rows), default=0), 'models': models}
+                  'runs_per_task': max((x['run'] for x in rows), default=0), 'models': models,
+                  **({'native_tools': state['native_tools']} if state.get('native_tools') else {})}
 
 
 def bootstrap(rows, models, tasks, draws=10000, seed=7):
@@ -161,6 +162,10 @@ def markdown(summary):
               '- Task wins count tasks where the model has the highest mean (ties credit every tied model).',
               '- One synthetic matter, development-grade tasks. CTH-LIT-09 (preservation) and CTH-LIT-10 (chronology) use the legacy pilot graders, which still need independent oracle review. '
               'Graders score evidence-backed structured findings, not prose quality. Equal requested reasoning effort does not mean equal compute across providers.', '']
+    if s.get('native_tools'):
+        lines += ['Native tools: ' + ', '.join(s['native_tools']) + ' ran with the episode actions declared as native tools '
+                  '(tools/model_compare/native_tools.py), because without them the model attempts function calls the API rejects. '
+                  'Environments and graders are unchanged.', '']
     unscored = [f"{m['label']}: " + ', '.join(str(v) + ' ' + k.replace('_', ' ') for k, v in m['unscored_by_status'].items()) for m in s['models'] if m['unscored_by_status']]
     if unscored:
         lines += ['Unscored episodes — ' + '; '.join(unscored) + '.', '']

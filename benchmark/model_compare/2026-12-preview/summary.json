@@ -34,11 +34,90 @@
     "provider_fallbacks": false
   },
   "started": "2026-12-04T03:32:21.379782+00:00",
-  "finished": "2026-12-04T07:21:08.959664+00:00",
+  "finished": "2026-12-04T10:11:10.320464+00:00",
   "budget_usd": 185.0,
-  "key_spend_usd": 21.750878100000136,
+  "key_spend_usd": 124.97916410000016,
   "runs_per_task": 3,
   "models": [
+    {
+      "model": "gemini-4-neon",
+      "label": "Gemini 4 Neon",
+      "openrouter_id": "google/gemini-4-neon",
+      "episodes": 9,
+      "scored": 9,
+      "unscored_by_status": {},
+      "composite": 0.4987149464021111,
+      "observed_task_mean": 0.4987149464021111,
+      "strict_composite": 0.4987149464021111,
+      "mean_task_sd": 0.037998237987272615,
+      "min_episode": 0.14166667,
+      "max_episode": 0.820759615385,
+      "full_passes": 0,
+      "zero_scores": 0,
+      "schema_failures": 0,
+      "task_wins": 2,
+      "cost_usd": 3.98,
+      "cost_per_episode_usd": 0.443,
+      "mean_steps": 25.11111111111111,
+      "per_task": {
+        "CTH-LIT-10": {
+          "mean": 0.795748015873,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.02292237078950404
+        },
+        "CTH-LIT-13": {
+          "mean": 0.48650793333333336,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.010997148534421724
+        },
+        "CTH-LIT-16": {
+          "mean": 0.21388889,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.08007519463789207
+        }
+      },
+      "strict_composite_ci95": [
+        0.2203703711111111,
+        0.7940813492063333
+      ],
+      "gaps": {
+        "grok-4.7": {
+          "mean": 0.23221161607324997,
+          "ci95": [
+            0.027870368888888913,
+            0.4843915311111111
+          ],
+          "p_greater": 0.9933
+        },
+        "gpt-6.2-astra": {
+          "mean": 0.08362119774874832,
+          "ci95": [
+            -0.1893518511111111,
+            0.31924633593811114
+          ],
+          "p_greater": 0.7196
+        },
+        "gemini-4-carbon": {
+          "mean": 0.3544724972068995,
+          "ci95": [
+            0.19478836,
+            0.6087479751727778
+          ],
+          "p_greater": 1.0
+        },
+        "gemini-4-hydrogen": {
+          "mean": 0.500701176939383,
+          "ci95": [
+            0.2203703711111111,
+            0.7940813492063333
+          ],
+          "p_greater": 1.0
+        }
+      }
+    },
     {
       "model": "gpt-6.2-astra",
       "label": "GPT-6.2 Astra",
@@ -55,7 +134,7 @@
       "full_passes": 0,
       "zero_scores": 0,
       "schema_failures": 0,
-      "task_wins": 2,
+      "task_wins": 1,
       "cost_usd": 5.51,
       "cost_per_episode_usd": 0.612,
       "mean_steps": 25,
@@ -101,12 +180,12 @@
           "p_greater": 0.9819
         },
         "gemini-4-neon": {
-          "mean": 0.41707997919063466,
+          "mean": -0.08362119774874832,
           "ci95": [
-            0.2588624311111111,
-            0.6452666768415556
+            -0.31924633593811114,
+            0.1893518511111111
           ],
-          "p_greater": 1.0
+          "p_greater": 0.2804
         },
         "gemini-4-hydrogen": {
           "mean": 0.41707997919063466,
@@ -134,7 +213,7 @@
       "full_passes": 0,
       "zero_scores": 3,
       "schema_failures": 3,
-      "task_wins": 1,
+      "task_wins": 0,
       "cost_usd": 6.83,
       "cost_per_episode_usd": 0.759,
       "mean_steps": 50.55555555555556,
@@ -180,12 +259,12 @@
           "p_greater": 0.7871
         },
         "gemini-4-neon": {
-          "mean": 0.268489560866133,
+          "mean": -0.23221161607324997,
           "ci95": [
-            0.0,
-            0.5974594780218889
+            -0.4843915311111111,
+            -0.027870368888888913
           ],
-          "p_greater": 0.9643
+          "p_greater": 0.0067
         },
         "gemini-4-hydrogen": {
           "mean": 0.268489560866133,
@@ -261,101 +340,20 @@
           "p_greater": 0.0181
         },
         "gemini-4-neon": {
+          "mean": -0.3544724972068995,
+          "ci95": [
+            -0.6087479751727778,
+            -0.19478836
+          ],
+          "p_greater": 0.0
+        },
+        "gemini-4-hydrogen": {
           "mean": 0.1462286797324835,
           "ci95": [
             0.0,
             0.3539923483924445
           ],
           "p_greater": 0.9127
-        },
-        "gemini-4-hydrogen": {
-          "mean": 0.1462286797324835,
-          "ci95": [
-            0.0,
-            0.3539923483924445
-          ],
-          "p_greater": 0.9127
-        }
-      }
-    },
-    {
-      "model": "gemini-4-neon",
-      "label": "Gemini 4 Neon",
-      "openrouter_id": "google/gemini-4-neon",
-      "episodes": 9,
-      "scored": 0,
-      "unscored_by_status": {
-        "provider_error": 9
-      },
-      "composite": null,
-      "observed_task_mean": null,
-      "strict_composite": 0.0,
-      "mean_task_sd": null,
-      "min_episode": null,
-      "max_episode": null,
-      "full_passes": 0,
-      "zero_scores": 0,
-      "schema_failures": 0,
-      "task_wins": 0,
-      "cost_usd": 0.3,
-      "cost_per_episode_usd": 0.034,
-      "mean_steps": 1.8888888888888888,
-      "per_task": {
-        "CTH-LIT-10": {
-          "mean": null,
-          "scored": 0,
-          "episodes": 3,
-          "sd": null
-        },
-        "CTH-LIT-13": {
-          "mean": null,
-          "scored": 0,
-          "episodes": 3,
-          "sd": null
-        },
-        "CTH-LIT-16": {
-          "mean": null,
-          "scored": 0,
-          "episodes": 3,
-          "sd": null
-        }
-      },
-      "strict_composite_ci95": [
-        0.0,
-        0.0
-      ],
-      "gaps": {
-        "grok-4.7": {
-          "mean": -0.268489560866133,
-          "ci95": [
-            -0.5974594780218889,
-            0.0
-          ],
-          "p_greater": 0.0
-        },
-        "gpt-6.2-astra": {
-          "mean": -0.41707997919063466,
-          "ci95": [
-            -0.6452666768415556,
-            -0.2588624311111111
-          ],
-          "p_greater": 0.0
-        },
-        "gemini-4-carbon": {
-          "mean": -0.1462286797324835,
-          "ci95": [
-            -0.3539923483924445,
-            0.0
-          ],
-          "p_greater": 0.0
-        },
-        "gemini-4-hydrogen": {
-          "mean": 0.0,
-          "ci95": [
-            0.0,
-            0.0
-          ],
-          "p_greater": 0.0
         }
       }
     },
@@ -431,14 +429,17 @@
           "p_greater": 0.0
         },
         "gemini-4-neon": {
-          "mean": 0.0,
+          "mean": -0.500701176939383,
           "ci95": [
-            0.0,
-            0.0
+            -0.7940813492063333,
+            -0.2203703711111111
           ],
           "p_greater": 0.0
         }
       }
     }
+  ],
+  "native_tools": [
+    "gemini-4-neon"
   ]
 }

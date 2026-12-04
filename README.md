@@ -95,17 +95,21 @@ on a provider error count as 0.
 | 🥇 | GPT-6.2 Astra | **46.0%** | 41.5% |
 | 🥈 | Claude Opus 5.5 | **45.7%** | 19.9% |
 | 🥉 | GPT-6.2 Sol | **43.5%** | 51.7% |
-| 4 | Grok 4.7 | **17.4%** | 26.5% |
-| 5 | Gemini 4 Carbon | **0.0%** | 14.6% |
+| 4 | Gemini 4 Neon | **29.1%** | 49.9% |
+| 5 | Grok 4.7 | **17.4%** | 26.5% |
+| 6 | Gemini 4 Carbon | **0.0%** | 14.6% |
 
 Treat this as a preview, not a ranking. At high effort the top three are tied: their gaps are
 within 2.5 points and every 95% interval spans zero. All three clearly beat Grok 4.7 and
-Gemini 4 Carbon.
+Gemini 4 Carbon; their lead over Gemini 4 Neon is not significant.
 
 - **Opus gains the most from effort**, +25.8 points, mostly on chronology and matter briefing.
-- **More effort isn't always better.** Sol scores lower at high effort. Grok and Carbon read
-  more documents, then run into each task's committed step or observation limits and score 0.
-- **Privilege-log review is the hardest task** for every model: 26% at best.
+- **Gemini 4 Neon is second at low effort** (49.9%, behind Sol's 51.7%), and its 49%
+  privilege-log score is nearly double any other model's.
+- **More effort isn't always better.** Sol scores lower at high effort. Neon, Grok and Carbon
+  read more documents, then run into each task's committed step or observation limits and
+  score 0 on those episodes; Neon falls to 29.1%.
+- **Privilege-log review is the hardest task:** 26% at best for every model except Neon.
 - With 3 runs on 3 tasks, single runs swing by 30+ points.
 
 <details>
@@ -117,14 +121,19 @@ Gemini 4 Carbon.
   131,072 per episode, provider fallbacks off, each task's committed step and observation
   limits, all through OpenRouter. High-effort runs also raise the per-request limit to 32,768
   tokens and the request timeout from 300 s to 900 s, so that longer reasoning isn't cut off.
-- **Runs:** low effort on December 3, 2026 for Astra, Grok and Carbon; the December 2 leaderboard
-  for Sol and Opus. High effort on December 4, 2026 for all five.
+- **Runs:** low effort on December 3, 2026 for Astra, Grok and Carbon, December 4 for Neon, and
+  the December 2 leaderboard for Sol and Opus. High effort on December 4, 2026 for all six.
+- **Gemini 4 Neon** runs with the episode's actions (search, read, artifacts, submit) declared
+  as native tools, through [`native_tools.py`](tools/model_compare/native_tools.py). Asked for
+  plain JSON actions, Neon attempts function calls that Google rejects
+  (`MALFORMED_FUNCTION_CALL`). The wrapper turns its tool calls back into the same JSON actions;
+  environments, graders and every other model's requests are unchanged.
 - **Unscored episodes:** Gemini 4 Carbon has 3 at low effort (request timeouts, all on matter
   briefing) and 2 at high effort (invalid provider responses). Every other episode was scored.
 - **Statistics:** 95% intervals are a two-level bootstrap over tasks and runs; see each run's
   `LEADERBOARD.md`. The change between low and high effort has not been tested for significance.
-- **Verification:** every scored episode replays exactly with no API calls (24 at low effort,
-  43 at high).
+- **Verification:** every scored episode replays exactly with no API calls (33 at low effort,
+  52 at high).
 - **Artifacts:** low effort in [`2026-12-preview/`](benchmark/model_compare/2026-12-preview/),
   high effort in [`2026-12-preview-high/`](benchmark/model_compare/2026-12-preview-high/): each
   has `LEADERBOARD.md`, `episodes.csv` and `replay_verification.json`.
@@ -132,7 +141,7 @@ Gemini 4 Carbon.
 
   ```sh
   OPENROUTER_API_KEY=... python3 -m tools.model_compare.run \
-    --models gpt-6.2-astra grok-4.7 gemini-4-carbon gpt-6.2-sol claude-opus-5.5 \
+    --models gpt-6.2-astra grok-4.7 gemini-4-carbon gemini-4-neon gpt-6.2-sol claude-opus-5.5 \
     --tasks CTH-LIT-10 CTH-LIT-13 CTH-LIT-16 --reasoning-effort high --max-output-tokens 32768 \
     --request-timeout 900 --budget-usd 200 --max-rounds 3 --output output/model_compare/2026-12-preview-high
   python3 -m tools.model_compare.summarize --output output/model_compare/2026-12-preview-high --publish benchmark/model_compare/2026-12-preview-high

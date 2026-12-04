@@ -14,6 +14,7 @@ export const LEADERBOARD = {
     { model: "GPT-6.2 Astra", score: 46.0 },
     { model: "Claude Opus 5.5", score: 45.7 },
     { model: "GPT-6.2 Sol", score: 43.5 },
+    { model: "Gemini 4 Neon", score: 29.1 },
     { model: "Grok 4.7", score: 17.4 },
     { model: "Gemini 4 Carbon", score: 0.0 },
   ],
