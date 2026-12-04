@@ -1,0 +1,444 @@
+{
+  "benchmark": "Frontier Legal \u2014 Cascade Timber litigation skills (3 task families)",
+  "tasks": [
+    "CTH-LIT-10",
+    "CTH-LIT-13",
+    "CTH-LIT-16"
+  ],
+  "skills": {
+    "CTH-LIT-01": "cold-start-interview",
+    "CTH-LIT-02": "customize",
+    "CTH-LIT-03": "matter-intake",
+    "CTH-LIT-04": "matter-workspace",
+    "CTH-LIT-05": "demand-received",
+    "CTH-LIT-06": "demand-intake",
+    "CTH-LIT-07": "demand-draft",
+    "CTH-LIT-08": "subpoena-triage",
+    "CTH-LIT-09": "legal-hold",
+    "CTH-LIT-10": "chronology",
+    "CTH-LIT-11": "claim-chart",
+    "CTH-LIT-12": "deposition-prep",
+    "CTH-LIT-13": "privilege-log-review",
+    "CTH-LIT-14": "brief-section-drafter",
+    "CTH-LIT-15": "matter-update",
+    "CTH-LIT-16": "matter-briefing",
+    "CTH-LIT-17": "portfolio-status",
+    "CTH-LIT-18": "oc-status",
+    "CTH-LIT-19": "matter-close"
+  },
+  "settings": {
+    "reasoning_effort": "low",
+    "max_output_tokens": 16384,
+    "episode_output_tokens": 131072,
+    "request_timeout_seconds": 300,
+    "provider_fallbacks": false
+  },
+  "started": "2026-12-04T03:32:21.379782+00:00",
+  "finished": "2026-12-04T07:21:08.959664+00:00",
+  "budget_usd": 185.0,
+  "key_spend_usd": 21.750878100000136,
+  "runs_per_task": 3,
+  "models": [
+    {
+      "model": "gpt-6.2-astra",
+      "label": "GPT-6.2 Astra",
+      "openrouter_id": "openai/gpt-6.2-astra",
+      "episodes": 9,
+      "scored": 9,
+      "unscored_by_status": {},
+      "composite": 0.415077756687,
+      "observed_task_mean": 0.415077756687,
+      "strict_composite": 0.415077756687,
+      "mean_task_sd": 0.16227877701473592,
+      "min_episode": 0.08021978022,
+      "max_episode": 0.828202106227,
+      "full_passes": 0,
+      "zero_scores": 0,
+      "schema_failures": 0,
+      "task_wins": 2,
+      "cost_usd": 5.51,
+      "cost_per_episode_usd": 0.612,
+      "mean_steps": 25,
+      "per_task": {
+        "CTH-LIT-10": {
+          "mean": 0.5688443833943333,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.4234287033502932
+        },
+        "CTH-LIT-13": {
+          "mean": 0.26388888666666666,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.030335736305607174
+        },
+        "CTH-LIT-16": {
+          "mean": 0.4125,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.03307189138830738
+        }
+      },
+      "strict_composite_ci95": [
+        0.2588624311111111,
+        0.6452666768415556
+      ],
+      "gaps": {
+        "grok-4.7": {
+          "mean": 0.14859041832450165,
+          "ci95": [
+            -0.10867492479844448,
+            0.264461490822111
+          ],
+          "p_greater": 0.8978
+        },
+        "gemini-4-carbon": {
+          "mean": 0.2708512994581512,
+          "ci95": [
+            0.019973542222222224,
+            0.5153407000406667
+          ],
+          "p_greater": 0.9819
+        },
+        "gemini-4-neon": {
+          "mean": 0.41707997919063466,
+          "ci95": [
+            0.2588624311111111,
+            0.6452666768415556
+          ],
+          "p_greater": 1.0
+        },
+        "gemini-4-hydrogen": {
+          "mean": 0.41707997919063466,
+          "ci95": [
+            0.2588624311111111,
+            0.6452666768415556
+          ],
+          "p_greater": 1.0
+        }
+      }
+    },
+    {
+      "model": "grok-4.7",
+      "label": "Grok 4.7",
+      "openrouter_id": "x-ai/grok-4.7",
+      "episodes": 9,
+      "scored": 9,
+      "unscored_by_status": {},
+      "composite": 0.2654499956532222,
+      "observed_task_mean": 0.2654499956532222,
+      "strict_composite": 0.2654499956532222,
+      "mean_task_sd": 0.03939091590236761,
+      "min_episode": 0.0,
+      "max_episode": 0.700445054945,
+      "full_passes": 0,
+      "zero_scores": 3,
+      "schema_failures": 3,
+      "task_wins": 1,
+      "cost_usd": 6.83,
+      "cost_per_episode_usd": 0.759,
+      "mean_steps": 50.55555555555556,
+      "per_task": {
+        "CTH-LIT-10": {
+          "mean": 0.604405540293,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.08462827939070773
+        },
+        "CTH-LIT-13": {
+          "mean": 0.0,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.0
+        },
+        "CTH-LIT-16": {
+          "mean": 0.19194444666666666,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.03354446831639509
+        }
+      },
+      "strict_composite_ci95": [
+        0.0,
+        0.5974594780218889
+      ],
+      "gaps": {
+        "gpt-6.2-astra": {
+          "mean": -0.14859041832450165,
+          "ci95": [
+            -0.264461490822111,
+            0.10867492479844448
+          ],
+          "p_greater": 0.1022
+        },
+        "gemini-4-carbon": {
+          "mean": 0.12226088113364951,
+          "ci95": [
+            -0.16198412666666667,
+            0.40686958800566664
+          ],
+          "p_greater": 0.7871
+        },
+        "gemini-4-neon": {
+          "mean": 0.268489560866133,
+          "ci95": [
+            0.0,
+            0.5974594780218889
+          ],
+          "p_greater": 0.9643
+        },
+        "gemini-4-hydrogen": {
+          "mean": 0.268489560866133,
+          "ci95": [
+            0.0,
+            0.5974594780218889
+          ],
+          "p_greater": 0.9643
+        }
+      }
+    },
+    {
+      "model": "gemini-4-carbon",
+      "label": "Gemini 4 Carbon",
+      "openrouter_id": "google/gemini-4-carbon",
+      "episodes": 9,
+      "scored": 6,
+      "unscored_by_status": {
+        "provider_error": 3
+      },
+      "composite": null,
+      "observed_task_mean": 0.21842173398050002,
+      "strict_composite": 0.14561448932033333,
+      "mean_task_sd": 0.3048654482609514,
+      "min_episode": 0.0,
+      "max_episode": 0.796482783883,
+      "full_passes": 0,
+      "zero_scores": 3,
+      "schema_failures": 0,
+      "task_wins": 0,
+      "cost_usd": 8.97,
+      "cost_per_episode_usd": 0.996,
+      "mean_steps": 59.888888888888886,
+      "per_task": {
+        "CTH-LIT-10": {
+          "mean": 0.26549426129433334,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.45984954967975256
+        },
+        "CTH-LIT-13": {
+          "mean": 0.17134920666666667,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.14988134684215024
+        },
+        "CTH-LIT-16": {
+          "mean": null,
+          "scored": 0,
+          "episodes": 3,
+          "sd": null
+        }
+      },
+      "strict_composite_ci95": [
+        0.0,
+        0.3539923483924445
+      ],
+      "gaps": {
+        "grok-4.7": {
+          "mean": -0.12226088113364951,
+          "ci95": [
+            -0.40686958800566664,
+            0.16198412666666667
+          ],
+          "p_greater": 0.2129
+        },
+        "gpt-6.2-astra": {
+          "mean": -0.2708512994581512,
+          "ci95": [
+            -0.5153407000406667,
+            -0.019973542222222224
+          ],
+          "p_greater": 0.0181
+        },
+        "gemini-4-neon": {
+          "mean": 0.1462286797324835,
+          "ci95": [
+            0.0,
+            0.3539923483924445
+          ],
+          "p_greater": 0.9127
+        },
+        "gemini-4-hydrogen": {
+          "mean": 0.1462286797324835,
+          "ci95": [
+            0.0,
+            0.3539923483924445
+          ],
+          "p_greater": 0.9127
+        }
+      }
+    },
+    {
+      "model": "gemini-4-neon",
+      "label": "Gemini 4 Neon",
+      "openrouter_id": "google/gemini-4-neon",
+      "episodes": 9,
+      "scored": 0,
+      "unscored_by_status": {
+        "provider_error": 9
+      },
+      "composite": null,
+      "observed_task_mean": null,
+      "strict_composite": 0.0,
+      "mean_task_sd": null,
+      "min_episode": null,
+      "max_episode": null,
+      "full_passes": 0,
+      "zero_scores": 0,
+      "schema_failures": 0,
+      "task_wins": 0,
+      "cost_usd": 0.3,
+      "cost_per_episode_usd": 0.034,
+      "mean_steps": 1.8888888888888888,
+      "per_task": {
+        "CTH-LIT-10": {
+          "mean": null,
+          "scored": 0,
+          "episodes": 3,
+          "sd": null
+        },
+        "CTH-LIT-13": {
+          "mean": null,
+          "scored": 0,
+          "episodes": 3,
+          "sd": null
+        },
+        "CTH-LIT-16": {
+          "mean": null,
+          "scored": 0,
+          "episodes": 3,
+          "sd": null
+        }
+      },
+      "strict_composite_ci95": [
+        0.0,
+        0.0
+      ],
+      "gaps": {
+        "grok-4.7": {
+          "mean": -0.268489560866133,
+          "ci95": [
+            -0.5974594780218889,
+            0.0
+          ],
+          "p_greater": 0.0
+        },
+        "gpt-6.2-astra": {
+          "mean": -0.41707997919063466,
+          "ci95": [
+            -0.6452666768415556,
+            -0.2588624311111111
+          ],
+          "p_greater": 0.0
+        },
+        "gemini-4-carbon": {
+          "mean": -0.1462286797324835,
+          "ci95": [
+            -0.3539923483924445,
+            0.0
+          ],
+          "p_greater": 0.0
+        },
+        "gemini-4-hydrogen": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_greater": 0.0
+        }
+      }
+    },
+    {
+      "model": "gemini-4-hydrogen",
+      "label": "Gemini 4 Hydrogen",
+      "openrouter_id": "google/gemini-4-hydrogen",
+      "episodes": 9,
+      "scored": 0,
+      "unscored_by_status": {
+        "provider_error": 9
+      },
+      "composite": null,
+      "observed_task_mean": null,
+      "strict_composite": 0.0,
+      "mean_task_sd": null,
+      "min_episode": null,
+      "max_episode": null,
+      "full_passes": 0,
+      "zero_scores": 0,
+      "schema_failures": 0,
+      "task_wins": 0,
+      "cost_usd": 0.01,
+      "cost_per_episode_usd": 0.002,
+      "mean_steps": 0.3333333333333333,
+      "per_task": {
+        "CTH-LIT-10": {
+          "mean": null,
+          "scored": 0,
+          "episodes": 3,
+          "sd": null
+        },
+        "CTH-LIT-13": {
+          "mean": null,
+          "scored": 0,
+          "episodes": 3,
+          "sd": null
+        },
+        "CTH-LIT-16": {
+          "mean": null,
+          "scored": 0,
+          "episodes": 3,
+          "sd": null
+        }
+      },
+      "strict_composite_ci95": [
+        0.0,
+        0.0
+      ],
+      "gaps": {
+        "grok-4.7": {
+          "mean": -0.268489560866133,
+          "ci95": [
+            -0.5974594780218889,
+            0.0
+          ],
+          "p_greater": 0.0
+        },
+        "gpt-6.2-astra": {
+          "mean": -0.41707997919063466,
+          "ci95": [
+            -0.6452666768415556,
+            -0.2588624311111111
+          ],
+          "p_greater": 0.0
+        },
+        "gemini-4-carbon": {
+          "mean": -0.1462286797324835,
+          "ci95": [
+            -0.3539923483924445,
+            0.0
+          ],
+          "p_greater": 0.0
+        },
+        "gemini-4-neon": {
+          "mean": 0.0,
+          "ci95": [
+            0.0,
+            0.0
+          ],
+          "p_greater": 0.0
+        }
+      }
+    }
+  ]
+}

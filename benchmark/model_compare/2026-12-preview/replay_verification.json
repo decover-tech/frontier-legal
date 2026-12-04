@@ -1,0 +1,30 @@
+{
+  "replayed_episodes": 24,
+  "failed_episodes": 0,
+  "replayed_transitions": 1203,
+  "api_calls": 0,
+  "failures": [],
+  "skipped_unscored_provider_errors": [
+    "episodes/gemini-4-carbon/CTH-LIT-16/run1/0a361cec-55e7-483e-89d2-9e701f041ed3",
+    "episodes/gemini-4-carbon/CTH-LIT-16/run2/bcf7604b-c141-4952-a4ea-0d35be1ba1fb",
+    "episodes/gemini-4-carbon/CTH-LIT-16/run3/194fab23-1a52-4b63-bf91-9ddd848fc520",
+    "episodes/gemini-4-neon/CTH-LIT-10/run1/20261204T071707Z-a1a6e8bd",
+    "episodes/gemini-4-neon/CTH-LIT-10/run2/20261204T071817Z-7eec4117",
+    "episodes/gemini-4-neon/CTH-LIT-10/run3/20261204T071949Z-d9a0ac59",
+    "episodes/gemini-4-neon/CTH-LIT-13/run1/19864fa0-a32a-41fa-b6f7-3c09847f0f4f",
+    "episodes/gemini-4-neon/CTH-LIT-13/run2/f9abe338-d3ba-4419-b362-c60a5db10d5b",
+    "episodes/gemini-4-neon/CTH-LIT-13/run3/b426f735-94e1-43c0-bd93-e469e96f0bd1",
+    "episodes/gemini-4-neon/CTH-LIT-16/run1/db7f93fc-bf64-43a2-97e6-652252bee78b",
+    "episodes/gemini-4-neon/CTH-LIT-16/run2/5674feb9-7de8-4f8a-a0d1-9f124c7a1544",
+    "episodes/gemini-4-neon/CTH-LIT-16/run3/37333f4a-4bfa-4d51-b3d4-77a5ce2105c1",
+    "episodes/gemini-4-hydrogen/CTH-LIT-10/run1/20261204T071707Z-974411b3",
+    "episodes/gemini-4-hydrogen/CTH-LIT-10/run2/20261204T071817Z-8c9d4fae",
+    "episodes/gemini-4-hydrogen/CTH-LIT-10/run3/20261204T071949Z-f08eca9e",
+    "episodes/gemini-4-hydrogen/CTH-LIT-13/run1/f788ff45-33d7-41ea-8227-0301b6da3f02",
+    "episodes/gemini-4-hydrogen/CTH-LIT-13/run2/f0745a1e-75c4-43da-a33c-3a0ff3955c4f",
+    "episodes/gemini-4-hydrogen/CTH-LIT-13/run3/a0cfbc5a-cf16-4eac-888a-96e10d4a3f0d",
+    "episodes/gemini-4-hydrogen/CTH-LIT-16/run1/078de999-ea65-4ad9-8ef0-d923bbd761b8",
+    "episodes/gemini-4-hydrogen/CTH-LIT-16/run2/e304919b-f9c6-4b19-840c-d19466b1e945",
+    "episodes/gemini-4-hydrogen/CTH-LIT-16/run3/853fcc7e-215a-42cd-9ac5-25bf1dddff6f"
+  ]
+}

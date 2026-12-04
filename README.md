@@ -34,6 +34,10 @@ Built by [DecoverAI](https://github.com/decover-tech).
 
 ## 📰 News
 
+- **[Dec 3, 2026]** 👀 **Sneak preview**: the newest models on 3 of the 19 litigation tasks.
+  GPT-6.2 Astra leads the new entrants at **41.5%**; Gemini 4 Neon and Hydrogen couldn't
+  complete a turn in this harness, and Claude Fable 5.2 wasn't run.
+  [Preview →](#december-2026-preview-newest-models-on-3-tasks)
 - **[Dec 2, 2026]** 🏆 **New leaderboard**: GPT-6.2 Sol, Grok 4.7 and Claude Opus 5.5 on all
   19 litigation skill families × 3 runs, 171 episodes, all replay-verified. GPT-6.2 Sol leads at
   **27.5%** for $0.10 a run. [Results →](#december-2026-19-litigation-skill-tasks)
@@ -76,9 +80,71 @@ chains. All companies, people and events are fictional.
 
 ## 🏆 Leaderboard
 
-Scores are deterministic verifier rewards, expressed as percentages. No run on either
-leaderboard has passed every check. The two leaderboards use different task sets and step
-limits, so **their scores are not comparable with each other**.
+Scores are deterministic verifier rewards, expressed as percentages. No run on any
+leaderboard has passed every check. The October and December leaderboards use different task
+sets and step limits, so **their scores are not comparable with each other**.
+
+### December 2026 preview: newest models on 3 tasks
+
+A sneak preview, run December 3, 2026, with the same settings as the December 2 leaderboard
+below, on three of its tasks: **CTH-LIT-10 chronology, CTH-LIT-13 privilege-log review and
+CTH-LIT-16 matter briefing**, 3 runs each. The December 2 results on the same three tasks are
+shown for reference. The score is the mean of the three task means; unscored episodes count as 0.
+
+| Model | Score | Chronology | Privilege log | Matter briefing | Unscored episodes | Cost / run | Total cost |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| **GPT-6.2 Astra** | **41.5%** | 56.9% | 26.4% | 41.2% | 0 / 9 | $0.61 | $5.51 |
+| **Grok 4.7** | **26.5%** | 60.4% | 0.0% | 19.2% | 0 / 9 | $0.76 | $6.83 |
+| **Gemini 4 Carbon** | **14.6%** | 26.5% | 17.1% | — | 3 / 9 | $1.00 | $8.97 |
+| Gemini 4 Neon | couldn't run | — | — | — | 9 / 9 | $0.03 | $0.30 |
+| Gemini 4 Hydrogen | couldn't run | — | — | — | 9 / 9 | <$0.01 | $0.01 |
+| Claude Fable 5.2 | not run | | | | | | |
+| *GPT-6.2 Sol (Dec 2)* | *51.7%* | *84.5%* | *25.2%* | *45.4%* | *0 / 9* | *$0.13* | *$1.16* |
+| *Grok 4.7 (Dec 2)* | *30.2%* | *69.1%* | *0.0%* | *21.4%* | *0 / 9* | *$0.87* | *$7.82* |
+| *Claude Opus 5.5 (Dec 2)* | *19.9%* | *45.1%* | *2.9%* | *11.7%* | *0 / 9* | *$3.22* | *$28.95* |
+
+Treat this as a preview, not a ranking. With three tasks the 95% intervals are wide (Astra
+25.9–64.5, Grok 0.0–59.7, Carbon 0.0–35.4), and of the new entrants only Astra's lead over
+Carbon (+27.1 pp, +2.0 to +51.5) clears zero. Grok 4.7's rerun (26.5%) is close to its
+December 2 result on the same tasks (30.2%). Astra, at four times Sol's token price, did not
+beat Sol on these tasks.
+
+<details>
+<summary><b>Models that didn't run cleanly, spend and reproduction</b></summary>
+
+<br>
+
+- **Gemini 4 Neon and Hydrogen:** every episode ended within a turn or two with Google's
+  finish reason `MALFORMED_FUNCTION_CALL`: asked for JSON tool actions with no tools declared,
+  the models attempt a native function call. JSON response mode plus one retry was tried for
+  these two models and didn't help, so it was removed. They need a native tool-calling harness
+  before they can be scored.
+- **Gemini 4 Carbon:** all three matter-briefing episodes hit the 300-second per-request
+  timeout and are unscored. Many Carbon calls reported 0 tokens, so the per-episode output-token
+  cap couldn't be enforced for them; key spend still matches the attributed cost.
+- **Claude Fable 5.2:** not run. All four of its OpenRouter endpoints are excluded under this
+  account's zero-data-retention setting.
+- **Grok 4.7:** all three privilege-log submissions failed the output schema and scored 0
+  (on December 2, two of three did; the third ran out of steps).
+- **Spend:** capped at $185, estimated at about $92 beforehand (most of it Fable). OpenRouter
+  key spend was **$21.75**, plus $1.34 for an aborted first attempt and endpoint diagnostics.
+- **Verification:** all 24 scored episodes replay exactly (1,203 transitions, no API calls).
+  The 21 provider-error episodes have no reward to check.
+- **Artifacts:** [`LEADERBOARD.md`](benchmark/model_compare/2026-12-preview/LEADERBOARD.md),
+  [`episodes.csv`](benchmark/model_compare/2026-12-preview/episodes.csv) and
+  [`replay_verification.json`](benchmark/model_compare/2026-12-preview/replay_verification.json).
+- **Reproduce:**
+
+  ```sh
+  OPENROUTER_API_KEY=... python3 -m tools.model_compare.run \
+    --models grok-4.7 gpt-6.2-astra gemini-4-carbon gemini-4-neon gemini-4-hydrogen \
+    --tasks CTH-LIT-10 CTH-LIT-13 CTH-LIT-16 --budget-usd 185 --max-rounds 3 \
+    --output output/model_compare/2026-12-preview
+  python3 -m tools.model_compare.summarize --output output/model_compare/2026-12-preview --publish benchmark/model_compare/2026-12-preview
+  python3 -m tools.model_compare.verify --output output/model_compare/2026-12-preview --publish benchmark/model_compare/2026-12-preview
+  ```
+
+</details>
 
 ### December 2026: 19 litigation skill tasks
 

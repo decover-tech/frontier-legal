@@ -1,0 +1,46 @@
+model,label,task_id,skill,run,status,reward,terminal_error,passed,cost_usd,cost_complete,output_tokens,steps
+grok-4.7,Grok 4.7,CTH-LIT-10,chronology,1,scored,0.700445054945,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,0.426594,True,3727,43
+grok-4.7,Grok 4.7,CTH-LIT-10,chronology,2,scored,0.540757142857,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,0.417748,True,3662,35
+grok-4.7,Grok 4.7,CTH-LIT-10,chronology,3,scored,0.572014423077,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,2.425446,True,5811,120
+grok-4.7,Grok 4.7,CTH-LIT-13,privilege-log-review,1,scored,0.0,format_failure,False,0.65438,True,3166,49
+grok-4.7,Grok 4.7,CTH-LIT-13,privilege-log-review,2,scored,0.0,format_failure,False,0.991924,True,5070,56
+grok-4.7,Grok 4.7,CTH-LIT-13,privilege-log-review,3,scored,0.0,format_failure,False,0.56431,True,3006,42
+grok-4.7,Grok 4.7,CTH-LIT-16,matter-briefing,1,scored,0.17916667,,False,0.423242,True,2060,34
+grok-4.7,Grok 4.7,CTH-LIT-16,matter-briefing,2,scored,0.23,,False,0.591994,True,2201,45
+grok-4.7,Grok 4.7,CTH-LIT-16,matter-briefing,3,scored,0.16666667,,False,0.332404,True,1974,31
+gpt-6.2-astra,GPT-6.2 Astra,CTH-LIT-10,chronology,1,scored,0.798111263736,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,0.885048,True,11569,27
+gpt-6.2-astra,GPT-6.2 Astra,CTH-LIT-10,chronology,2,scored,0.828202106227,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,0.535369,True,3590,37
+gpt-6.2-astra,GPT-6.2 Astra,CTH-LIT-10,chronology,3,scored,0.08021978022,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,0.634892,True,11944,9
+gpt-6.2-astra,GPT-6.2 Astra,CTH-LIT-13,privilege-log-review,1,scored,0.29880952,,False,1.561052,True,19405,34
+gpt-6.2-astra,GPT-6.2 Astra,CTH-LIT-13,privilege-log-review,2,scored,0.24880952,,False,0.555774,True,3051,32
+gpt-6.2-astra,GPT-6.2 Astra,CTH-LIT-13,privilege-log-review,3,scored,0.24404762,,False,0.503048,True,2904,31
+gpt-6.2-astra,GPT-6.2 Astra,CTH-LIT-16,matter-briefing,1,scored,0.425,,False,0.226625,True,1580,16
+gpt-6.2-astra,GPT-6.2 Astra,CTH-LIT-16,matter-briefing,2,scored,0.4375,,False,0.292234,True,1675,17
+gpt-6.2-astra,GPT-6.2 Astra,CTH-LIT-16,matter-briefing,3,scored,0.375,,False,0.318043,True,1897,22
+gemini-4-carbon,Gemini 4 Carbon,CTH-LIT-10,chronology,1,scored,0.0,OBSERVATION_LIMIT,False,3.11196,True,3332,106
+gemini-4-carbon,Gemini 4 Carbon,CTH-LIT-10,chronology,2,scored,0.0,OBSERVATION_LIMIT,False,2.622812,True,3204,99
+gemini-4-carbon,Gemini 4 Carbon,CTH-LIT-10,chronology,3,scored,0.796482783883,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,3.006477,True,8493,111
+gemini-4-carbon,Gemini 4 Carbon,CTH-LIT-13,privilege-log-review,1,scored,0.0,observation_budget_exceeded,False,0.0,True,0,67
+gemini-4-carbon,Gemini 4 Carbon,CTH-LIT-13,privilege-log-review,2,scored,0.27809524,,False,0.095675,True,3539,76
+gemini-4-carbon,Gemini 4 Carbon,CTH-LIT-13,privilege-log-review,3,scored,0.23595238,,False,0.102025,True,3900,64
+gemini-4-carbon,Gemini 4 Carbon,CTH-LIT-16,matter-briefing,1,provider_error,,,False,0.027784,False,12,14
+gemini-4-carbon,Gemini 4 Carbon,CTH-LIT-16,matter-briefing,2,provider_error,,,False,0.0,False,0,1
+gemini-4-carbon,Gemini 4 Carbon,CTH-LIT-16,matter-briefing,3,provider_error,,,False,0.0,False,0,1
+gemini-4-neon,Gemini 4 Neon,CTH-LIT-10,chronology,1,provider_error,,MALFORMED_FUNCTION_CALL,False,0.044835,False,934,4
+gemini-4-neon,Gemini 4 Neon,CTH-LIT-10,chronology,2,provider_error,,MALFORMED_FUNCTION_CALL,False,0.028969,False,609,2
+gemini-4-neon,Gemini 4 Neon,CTH-LIT-10,chronology,3,provider_error,,MALFORMED_FUNCTION_CALL,False,0.032689,False,1108,2
+gemini-4-neon,Gemini 4 Neon,CTH-LIT-13,privilege-log-review,1,provider_error,,,False,0.039469,False,234,2
+gemini-4-neon,Gemini 4 Neon,CTH-LIT-13,privilege-log-review,2,provider_error,,,False,0.040364,False,294,2
+gemini-4-neon,Gemini 4 Neon,CTH-LIT-13,privilege-log-review,3,provider_error,,,False,0.031188,False,172,1
+gemini-4-neon,Gemini 4 Neon,CTH-LIT-16,matter-briefing,1,provider_error,,,False,0.021828,False,64,1
+gemini-4-neon,Gemini 4 Neon,CTH-LIT-16,matter-briefing,2,provider_error,,,False,0.022068,False,80,1
+gemini-4-neon,Gemini 4 Neon,CTH-LIT-16,matter-briefing,3,provider_error,,,False,0.04326,False,88,2
+gemini-4-hydrogen,Gemini 4 Hydrogen,CTH-LIT-10,chronology,1,provider_error,,MALFORMED_FUNCTION_CALL,False,0.004978,False,241,1
+gemini-4-hydrogen,Gemini 4 Hydrogen,CTH-LIT-10,chronology,2,provider_error,,MALFORMED_FUNCTION_CALL,False,0.004618,False,193,1
+gemini-4-hydrogen,Gemini 4 Hydrogen,CTH-LIT-10,chronology,3,provider_error,,MALFORMED_FUNCTION_CALL,False,0.004625,False,194,1
+gemini-4-hydrogen,Gemini 4 Hydrogen,CTH-LIT-13,privilege-log-review,1,provider_error,,,False,0.0,False,0,0
+gemini-4-hydrogen,Gemini 4 Hydrogen,CTH-LIT-13,privilege-log-review,2,provider_error,,,False,0.0,False,0,0
+gemini-4-hydrogen,Gemini 4 Hydrogen,CTH-LIT-13,privilege-log-review,3,provider_error,,,False,0.0,False,0,0
+gemini-4-hydrogen,Gemini 4 Hydrogen,CTH-LIT-16,matter-briefing,1,provider_error,,,False,0.0,False,0,0
+gemini-4-hydrogen,Gemini 4 Hydrogen,CTH-LIT-16,matter-briefing,2,provider_error,,,False,0.0,False,0,0
+gemini-4-hydrogen,Gemini 4 Hydrogen,CTH-LIT-16,matter-briefing,3,provider_error,,,False,0.0,False,0,0

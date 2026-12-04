@@ -7,7 +7,7 @@ from tools.rlvr.environment import ROOT
 from tools.litigation_tasks.run import replay as replay_litigation
 from tools.chronology_rlvr.environment import ChronologyEnvironment
 from tools.preservation_rlvr.environment import PreservationEnvironment
-from .run import MODELS, TASKS, LEGACY
+from .run import LEGACY, selection
 
 LEGACY_ENV = {'CTH-LIT-09': PreservationEnvironment, 'CTH-LIT-10': ChronologyEnvironment}
 
@@ -34,11 +34,16 @@ def main(argv=None):
     parser.add_argument('--output', type=Path, default=ROOT / 'output/model_compare/2026-12')
     parser.add_argument('--publish', type=Path, default=ROOT / 'benchmark/model_compare/2026-12')
     args = parser.parse_args(argv)
-    ok, failures, transitions = 0, [], 0
-    for model in MODELS:
-        for task in TASKS:
+    ok, failures, transitions, skipped = 0, [], 0, []
+    models, tasks = selection(args.output)
+    for model in models:
+        for task in tasks:
             for result_path in sorted((args.output / 'episodes' / model / task).glob('run*/*/result.json')):
                 run_dir = result_path.parent
+                saved = json.loads(result_path.read_text())
+                if saved.get('request_error') or (saved.get('result') or {}).get('status') == 'request_error':
+                    skipped.append(str(run_dir.relative_to(args.output)))  # provider error: unscored, no reward to check
+                    continue
                 try:
                     if task in LEGACY:
                         transitions += replay_legacy(task, run_dir)
@@ -48,9 +53,10 @@ def main(argv=None):
                 except Exception as exc:  # report, do not stop
                     failures.append({'episode': str(run_dir.relative_to(args.output)), 'error': f'{type(exc).__name__}: {exc}'})
     report = {'replayed_episodes': ok, 'failed_episodes': len(failures), 'replayed_transitions': transitions,
-              'api_calls': 0, 'failures': failures}
+              'api_calls': 0, 'failures': failures,
+              **({'skipped_unscored_provider_errors': skipped} if skipped else {})}
     (args.publish / 'replay_verification.json').write_text(json.dumps(report, indent=2) + '\n')
-    print(json.dumps({k: v for k, v in report.items() if k != 'failures'}), failures[:5])
+    print(json.dumps({k: (len(v) if isinstance(v, list) else v) for k, v in report.items() if k != 'failures'}), failures[:5])
     return 1 if failures else 0
 
 
