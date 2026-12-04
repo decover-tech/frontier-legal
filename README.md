@@ -24,6 +24,23 @@ Built by [DecoverAI](https://github.com/decover-tech).
 
 </div>
 
+<a id="leaderboard"></a>
+
+## 🏆 Leaderboard
+
+| Rank | Model | Composite (high effort) | Composite (low effort) |
+|:---:|---|---:|---:|
+| 🥇 | GPT-6.2 Astra | **46.0%** | 41.5% |
+| 🥈 | Claude Opus 5.5 | **45.7%** | 19.9% |
+| 🥉 | GPT-6.2 Sol | **43.5%** | 51.7% |
+| 4 | Gemini 4 Neon | **29.1%** | 49.9% |
+| 5 | Grok 4.7 | **17.4%** | 26.5% |
+
+Composite is the mean deterministic score on three litigation tasks (chronology, privilege-log
+review and matter briefing), 3 runs each, at high and low reasoning effort. Method and
+episode-level results: [high effort](benchmark/model_compare/2026-12-preview-high/LEADERBOARD.md),
+[low effort](benchmark/model_compare/2026-12-preview/LEADERBOARD.md).
+
 ---
 
 <a id="news"></a>
@@ -64,23 +81,6 @@ chains. All companies, people and events are fictional.
 > Q ≈ 49/100, in the band marked "blocked for training". Header label leakage and the four
 > known contradictions have since been fixed, but supervised targets are few and there is only
 > one matter. Read [Known issues](#known-issues) before you use it.
-
-<a id="leaderboard"></a>
-
-## 🏆 Leaderboard
-
-| Rank | Model | Composite (high effort) | Composite (low effort) |
-|:---:|---|---:|---:|
-| 🥇 | GPT-6.2 Astra | **46.0%** | 41.5% |
-| 🥈 | Claude Opus 5.5 | **45.7%** | 19.9% |
-| 🥉 | GPT-6.2 Sol | **43.5%** | 51.7% |
-| 4 | Gemini 4 Neon | **29.1%** | 49.9% |
-| 5 | Grok 4.7 | **17.4%** | 26.5% |
-
-Composite is the mean deterministic score on three litigation tasks (chronology, privilege-log
-review and matter briefing), 3 runs each, at high and low reasoning effort. Method and
-episode-level results: [high effort](benchmark/model_compare/2026-12-preview-high/LEADERBOARD.md),
-[low effort](benchmark/model_compare/2026-12-preview/LEADERBOARD.md).
 
 <a id="quickstart"></a>
 
