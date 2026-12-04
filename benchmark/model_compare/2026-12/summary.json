@@ -1,0 +1,536 @@
+{
+  "benchmark": "Frontier Legal \u2014 Cascade Timber litigation skills (19 task families)",
+  "tasks": [
+    "CTH-LIT-01",
+    "CTH-LIT-02",
+    "CTH-LIT-03",
+    "CTH-LIT-04",
+    "CTH-LIT-05",
+    "CTH-LIT-06",
+    "CTH-LIT-07",
+    "CTH-LIT-08",
+    "CTH-LIT-09",
+    "CTH-LIT-10",
+    "CTH-LIT-11",
+    "CTH-LIT-12",
+    "CTH-LIT-13",
+    "CTH-LIT-14",
+    "CTH-LIT-15",
+    "CTH-LIT-16",
+    "CTH-LIT-17",
+    "CTH-LIT-18",
+    "CTH-LIT-19"
+  ],
+  "skills": {
+    "CTH-LIT-01": "cold-start-interview",
+    "CTH-LIT-02": "customize",
+    "CTH-LIT-03": "matter-intake",
+    "CTH-LIT-04": "matter-workspace",
+    "CTH-LIT-05": "demand-received",
+    "CTH-LIT-06": "demand-intake",
+    "CTH-LIT-07": "demand-draft",
+    "CTH-LIT-08": "subpoena-triage",
+    "CTH-LIT-09": "legal-hold",
+    "CTH-LIT-10": "chronology",
+    "CTH-LIT-11": "claim-chart",
+    "CTH-LIT-12": "deposition-prep",
+    "CTH-LIT-13": "privilege-log-review",
+    "CTH-LIT-14": "brief-section-drafter",
+    "CTH-LIT-15": "matter-update",
+    "CTH-LIT-16": "matter-briefing",
+    "CTH-LIT-17": "portfolio-status",
+    "CTH-LIT-18": "oc-status",
+    "CTH-LIT-19": "matter-close"
+  },
+  "settings": {
+    "reasoning_effort": "low",
+    "max_output_tokens": 16384,
+    "episode_output_tokens": 131072,
+    "request_timeout_seconds": 300,
+    "provider_fallbacks": false
+  },
+  "started": "2026-12-02T23:52:08.629184+00:00",
+  "finished": "2026-12-03T00:14:35.930364+00:00",
+  "budget_usd": 300.0,
+  "key_spend_usd": 198.92041399999994,
+  "runs_per_task": 3,
+  "models": [
+    {
+      "model": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol",
+      "openrouter_id": "openai/gpt-6.2-sol",
+      "episodes": 57,
+      "scored": 57,
+      "unscored_by_status": {},
+      "composite": 0.27539020962326316,
+      "observed_task_mean": 0.27539020962326316,
+      "strict_composite": 0.27539020962326316,
+      "mean_task_sd": 0.06741634340885286,
+      "min_episode": 0.025,
+      "max_episode": 0.851101190476,
+      "full_passes": 0,
+      "zero_scores": 0,
+      "schema_failures": 0,
+      "task_wins": 10,
+      "cost_usd": 5.9,
+      "cost_per_episode_usd": 0.104,
+      "mean_steps": 24.05263157894737,
+      "per_task": {
+        "CTH-LIT-01": {
+          "mean": 0.09211111,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.04100180295042158
+        },
+        "CTH-LIT-02": {
+          "mean": 0.47222222333333336,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.06364688537955752
+        },
+        "CTH-LIT-03": {
+          "mean": 0.18166666666666664,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.06016182196561398
+        },
+        "CTH-LIT-04": {
+          "mean": 0.08425926,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.049091540270516064
+        },
+        "CTH-LIT-05": {
+          "mean": 0.17687114,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.0593984666403132
+        },
+        "CTH-LIT-06": {
+          "mean": 0.33999999999999997,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.07055336766511502
+        },
+        "CTH-LIT-07": {
+          "mean": 0.13999999999999999,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.06244997998398398
+        },
+        "CTH-LIT-08": {
+          "mean": 0.3375555566666667,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.13992754044526667
+        },
+        "CTH-LIT-09": {
+          "mean": 0.627396184063,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.06982382866660729
+        },
+        "CTH-LIT-10": {
+          "mean": 0.8450206654456667,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.006333148777706597
+        },
+        "CTH-LIT-11": {
+          "mean": 0.11759259333333333,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.05228817896489639
+        },
+        "CTH-LIT-12": {
+          "mean": 0.254,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.149408835080125
+        },
+        "CTH-LIT-13": {
+          "mean": 0.2515873,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.04643365580626189
+        },
+        "CTH-LIT-14": {
+          "mean": 0.13333333666666666,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.05938210672218891
+        },
+        "CTH-LIT-15": {
+          "mean": 0.44870535666666667,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.09384141381659933
+        },
+        "CTH-LIT-16": {
+          "mean": 0.45416666666666666,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.05907269532815759
+        },
+        "CTH-LIT-17": {
+          "mean": 0.0625,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.04330127018922193
+        },
+        "CTH-LIT-18": {
+          "mean": 0.13425925666666666,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.09842836420536527
+        },
+        "CTH-LIT-19": {
+          "mean": 0.07916666666666666,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.056365621910286184
+        }
+      },
+      "strict_composite_ci95": [
+        0.18741706684210527,
+        0.3759408928115263
+      ],
+      "gaps": {
+        "grok-4.7": {
+          "mean": 0.06167219354856827,
+          "ci95": [
+            -0.014047617741368396,
+            0.13986439295010528
+          ],
+          "p_greater": 0.9447
+        },
+        "claude-opus-5.5": {
+          "mean": 0.07744643352754714,
+          "ci95": [
+            0.0008194651780876749,
+            0.15839575513785967
+          ],
+          "p_greater": 0.9761
+        }
+      }
+    },
+    {
+      "model": "grok-4.7",
+      "label": "Grok 4.7",
+      "openrouter_id": "x-ai/grok-4.7",
+      "episodes": 57,
+      "scored": 57,
+      "unscored_by_status": {},
+      "composite": 0.21397394319866667,
+      "observed_task_mean": 0.21397394319866667,
+      "strict_composite": 0.21397394319866667,
+      "mean_task_sd": 0.05677157362581296,
+      "min_episode": 0.0,
+      "max_episode": 0.717008791209,
+      "full_passes": 0,
+      "zero_scores": 13,
+      "schema_failures": 9,
+      "task_wins": 6,
+      "cost_usd": 43.72,
+      "cost_per_episode_usd": 0.767,
+      "mean_steps": 52.80701754385965,
+      "per_task": {
+        "CTH-LIT-01": {
+          "mean": 0.1315,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.14499741377003936
+        },
+        "CTH-LIT-02": {
+          "mean": 0.0,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.0
+        },
+        "CTH-LIT-03": {
+          "mean": 0.23557201666666666,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.07937248961096427
+        },
+        "CTH-LIT-04": {
+          "mean": 0.049999999999999996,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.08660254037844387
+        },
+        "CTH-LIT-05": {
+          "mean": 0.19722222333333334,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.026787917397933975
+        },
+        "CTH-LIT-06": {
+          "mean": 0.35,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.05196152422706633
+        },
+        "CTH-LIT-07": {
+          "mean": 0.09666666666666666,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.09073771725877466
+        },
+        "CTH-LIT-08": {
+          "mean": 0.0,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.0
+        },
+        "CTH-LIT-09": {
+          "mean": 0.5195730452676667,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.057662194152860204
+        },
+        "CTH-LIT-10": {
+          "mean": 0.691231715507,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.029465697831055845
+        },
+        "CTH-LIT-11": {
+          "mean": 0.049999999999999996,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.044095854554469176
+        },
+        "CTH-LIT-12": {
+          "mean": 0.20111110999999998,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.076182045104449
+        },
+        "CTH-LIT-13": {
+          "mean": 0.0,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.0
+        },
+        "CTH-LIT-14": {
+          "mean": 0.15185185,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.03730228858312985
+        },
+        "CTH-LIT-15": {
+          "mean": 0.42799851333333333,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.07245996830550393
+        },
+        "CTH-LIT-16": {
+          "mean": 0.21416666666666667,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.0028867513459481316
+        },
+        "CTH-LIT-17": {
+          "mean": 0.2125,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.09437293044088436
+        },
+        "CTH-LIT-18": {
+          "mean": 0.24166666666666667,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.06291528696058958
+        },
+        "CTH-LIT-19": {
+          "mean": 0.2944444466666667,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.1208572789683337
+        }
+      },
+      "strict_composite_ci95": [
+        0.1353090876604386,
+        0.30061751774377193
+      ],
+      "gaps": {
+        "claude-opus-5.5": {
+          "mean": 0.01577423997897887,
+          "ci95": [
+            -0.06267208662414037,
+            0.08885343513208771
+          ],
+          "p_greater": 0.6723
+        },
+        "gpt-6.2-sol": {
+          "mean": -0.06167219354856827,
+          "ci95": [
+            -0.13986439295010528,
+            0.014047617741368396
+          ],
+          "p_greater": 0.0553
+        }
+      }
+    },
+    {
+      "model": "claude-opus-5.5",
+      "label": "Claude Opus 5.5",
+      "openrouter_id": "anthropic/claude-opus-5.5",
+      "episodes": 57,
+      "scored": 57,
+      "unscored_by_status": {},
+      "composite": 0.19794524103198247,
+      "observed_task_mean": 0.19794524103198247,
+      "strict_composite": 0.19794524103198247,
+      "mean_task_sd": 0.07960124862440582,
+      "min_episode": 0.0,
+      "max_episode": 0.691123763736,
+      "full_passes": 0,
+      "zero_scores": 8,
+      "schema_failures": 7,
+      "task_wins": 3,
+      "cost_usd": 148.22,
+      "cost_per_episode_usd": 2.6,
+      "mean_steps": 25.87719298245614,
+      "per_task": {
+        "CTH-LIT-01": {
+          "mean": 0.31666666666666665,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.2787621447279622
+        },
+        "CTH-LIT-02": {
+          "mean": 0.4375,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.13621559198564606
+        },
+        "CTH-LIT-03": {
+          "mean": 0.3466666666666667,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.06565905438111513
+        },
+        "CTH-LIT-04": {
+          "mean": 0.07083333333333333,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.12268693220279547
+        },
+        "CTH-LIT-05": {
+          "mean": 0.10300926,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.03793683956313573
+        },
+        "CTH-LIT-06": {
+          "mean": 0.13,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.01732050807568878
+        },
+        "CTH-LIT-07": {
+          "mean": 0.10666666666666667,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.050332229568471665
+        },
+        "CTH-LIT-08": {
+          "mean": 0.0,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.0
+        },
+        "CTH-LIT-09": {
+          "mean": 0.507098765432,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.03333333333299998
+        },
+        "CTH-LIT-10": {
+          "mean": 0.45083832417566666,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.3907203630667744
+        },
+        "CTH-LIT-11": {
+          "mean": 0.05925926,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.015298804486766274
+        },
+        "CTH-LIT-12": {
+          "mean": 0.17666666666666667,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.05773502691896257
+        },
+        "CTH-LIT-13": {
+          "mean": 0.029365080000000002,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.02545875458825903
+        },
+        "CTH-LIT-14": {
+          "mean": 0.08055555666666667,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.07469072243939359
+        },
+        "CTH-LIT-15": {
+          "mean": 0.55,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.05448623679425846
+        },
+        "CTH-LIT-16": {
+          "mean": 0.11666666666666667,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.06052433268712868
+        },
+        "CTH-LIT-17": {
+          "mean": 0.058333333333333334,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.028867513459481284
+        },
+        "CTH-LIT-18": {
+          "mean": 0.05,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.04330127018922193
+        },
+        "CTH-LIT-19": {
+          "mean": 0.17083333333333334,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.019094065395649337
+        }
+      },
+      "strict_composite_ci95": [
+        0.1208340301754386,
+        0.28294827832833336
+      ],
+      "gaps": {
+        "grok-4.7": {
+          "mean": -0.01577423997897887,
+          "ci95": [
+            -0.08885343513208771,
+            0.06267208662414037
+          ],
+          "p_greater": 0.3277
+        },
+        "gpt-6.2-sol": {
+          "mean": -0.07744643352754714,
+          "ci95": [
+            -0.15839575513785967,
+            -0.0008194651780876749
+          ],
+          "p_greater": 0.0239
+        }
+      }
+    }
+  ]
+}
