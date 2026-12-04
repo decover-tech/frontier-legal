@@ -1,0 +1,172 @@
+model,label,task_id,skill,run,status,reward,terminal_error,passed,cost_usd,cost_complete,output_tokens,steps
+grok-4.7,Grok 4.7,CTH-LIT-01,cold-start-interview,1,scored,0.1075,,False,0.495142,True,2741,46
+grok-4.7,Grok 4.7,CTH-LIT-01,cold-start-interview,2,scored,0.0,format_failure,False,0.205468,True,2729,17
+grok-4.7,Grok 4.7,CTH-LIT-01,cold-start-interview,3,scored,0.287,,False,0.285292,True,2465,34
+grok-4.7,Grok 4.7,CTH-LIT-02,customize,1,scored,0.0,format_failure,False,0.142188,True,1573,23
+grok-4.7,Grok 4.7,CTH-LIT-02,customize,2,scored,0.0,format_failure,False,0.278288,True,1966,18
+grok-4.7,Grok 4.7,CTH-LIT-02,customize,3,scored,0.0,format_failure,False,0.102042,True,1426,17
+grok-4.7,Grok 4.7,CTH-LIT-03,matter-intake,1,scored,0.21674074,,False,0.763804,True,3241,52
+grok-4.7,Grok 4.7,CTH-LIT-03,matter-intake,2,scored,0.32266667,,False,0.687824,True,3368,44
+grok-4.7,Grok 4.7,CTH-LIT-03,matter-intake,3,scored,0.16730864,,False,0.911938,True,3682,63
+grok-4.7,Grok 4.7,CTH-LIT-04,matter-workspace,1,scored,0.0,,False,0.129552,True,1893,20
+grok-4.7,Grok 4.7,CTH-LIT-04,matter-workspace,2,scored,0.0,format_failure,False,0.250356,True,2826,27
+grok-4.7,Grok 4.7,CTH-LIT-04,matter-workspace,3,scored,0.15,,False,0.178284,True,2726,22
+grok-4.7,Grok 4.7,CTH-LIT-05,demand-received,1,scored,0.20833333,,False,0.490124,True,3519,33
+grok-4.7,Grok 4.7,CTH-LIT-05,demand-received,2,scored,0.16666667,,False,0.71369,True,3248,48
+grok-4.7,Grok 4.7,CTH-LIT-05,demand-received,3,scored,0.21666667,,False,0.493636,True,2939,31
+grok-4.7,Grok 4.7,CTH-LIT-06,demand-intake,1,scored,0.29,,False,0.675068,True,2810,75
+grok-4.7,Grok 4.7,CTH-LIT-06,demand-intake,2,scored,0.38,,False,0.997564,True,3523,1
+grok-4.7,Grok 4.7,CTH-LIT-06,demand-intake,3,scored,0.38,,False,0.704316,True,2325,63
+grok-4.7,Grok 4.7,CTH-LIT-07,demand-draft,1,scored,0.06,,False,0.473088,True,1977,52
+grok-4.7,Grok 4.7,CTH-LIT-07,demand-draft,2,scored,0.03,,False,0.435012,True,1894,44
+grok-4.7,Grok 4.7,CTH-LIT-07,demand-draft,3,scored,0.2,,False,0.460364,True,1817,51
+grok-4.7,Grok 4.7,CTH-LIT-08,subpoena-triage,1,scored,0.0,format_failure,False,1.687786,True,7993,79
+grok-4.7,Grok 4.7,CTH-LIT-08,subpoena-triage,2,scored,0.0,format_failure,False,0.829458,True,3867,43
+grok-4.7,Grok 4.7,CTH-LIT-08,subpoena-triage,3,scored,0.0,step_budget_exceeded,False,3.074718,True,18821,120
+grok-4.7,Grok 4.7,CTH-LIT-09,legal-hold,1,scored,0.466049382716,INCOMPLETE_OR_UNSUPPORTED_AUDIT,False,0.652592,True,3579,74
+grok-4.7,Grok 4.7,CTH-LIT-09,legal-hold,2,scored,0.58063271605,INCOMPLETE_OR_UNSUPPORTED_AUDIT,False,0.46553,True,2799,47
+grok-4.7,Grok 4.7,CTH-LIT-09,legal-hold,3,scored,0.512037037037,INCOMPLETE_OR_UNSUPPORTED_AUDIT,False,0.767046,True,4722,68
+grok-4.7,Grok 4.7,CTH-LIT-10,chronology,1,scored,0.717008791209,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,0.52546,True,4112,42
+grok-4.7,Grok 4.7,CTH-LIT-10,chronology,2,scored,0.659110805861,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,0.639814,True,4215,50
+grok-4.7,Grok 4.7,CTH-LIT-10,chronology,3,scored,0.697575549451,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,0.394666,True,3892,38
+grok-4.7,Grok 4.7,CTH-LIT-11,claim-chart,1,scored,0.06666667,,False,0.921866,True,4277,62
+grok-4.7,Grok 4.7,CTH-LIT-11,claim-chart,2,scored,0.08333333,,False,1.352608,True,3309,81
+grok-4.7,Grok 4.7,CTH-LIT-11,claim-chart,3,scored,0.0,step_budget_exceeded,False,2.479102,True,3161,120
+grok-4.7,Grok 4.7,CTH-LIT-12,deposition-prep,1,scored,0.24,,False,0.41588,True,2172,35
+grok-4.7,Grok 4.7,CTH-LIT-12,deposition-prep,2,scored,0.11333333,,False,0.519986,True,2794,41
+grok-4.7,Grok 4.7,CTH-LIT-12,deposition-prep,3,scored,0.25,,False,0.327836,True,1791,26
+grok-4.7,Grok 4.7,CTH-LIT-13,privilege-log-review,1,scored,0.0,step_budget_exceeded,False,2.243566,True,2805,120
+grok-4.7,Grok 4.7,CTH-LIT-13,privilege-log-review,2,scored,0.0,format_failure,False,0.670478,True,4651,46
+grok-4.7,Grok 4.7,CTH-LIT-13,privilege-log-review,3,scored,0.0,format_failure,False,1.939814,True,5159,114
+grok-4.7,Grok 4.7,CTH-LIT-14,brief-section-drafter,1,scored,0.125,,False,1.03759,True,3284,59
+grok-4.7,Grok 4.7,CTH-LIT-14,brief-section-drafter,2,scored,0.19444444,,False,1.909356,True,5217,105
+grok-4.7,Grok 4.7,CTH-LIT-14,brief-section-drafter,3,scored,0.13611111,,False,1.721854,True,4735,99
+grok-4.7,Grok 4.7,CTH-LIT-15,matter-update,1,scored,0.37991071,,False,0.425548,True,2458,38
+grok-4.7,Grok 4.7,CTH-LIT-15,matter-update,2,scored,0.51133929,,False,0.33719,True,2308,31
+grok-4.7,Grok 4.7,CTH-LIT-15,matter-update,3,scored,0.39274554,,False,0.51764,True,2649,35
+grok-4.7,Grok 4.7,CTH-LIT-16,matter-briefing,1,scored,0.2125,,False,0.483124,True,2230,40
+grok-4.7,Grok 4.7,CTH-LIT-16,matter-briefing,2,scored,0.2125,,False,0.642382,True,2633,55
+grok-4.7,Grok 4.7,CTH-LIT-16,matter-briefing,3,scored,0.2175,,False,0.284896,True,1845,28
+grok-4.7,Grok 4.7,CTH-LIT-17,portfolio-status,1,scored,0.225,,False,0.340346,True,2039,35
+grok-4.7,Grok 4.7,CTH-LIT-17,portfolio-status,2,scored,0.3,,False,0.330602,True,2070,33
+grok-4.7,Grok 4.7,CTH-LIT-17,portfolio-status,3,scored,0.1125,,False,1.208552,True,20561,98
+grok-4.7,Grok 4.7,CTH-LIT-18,oc-status,1,scored,0.175,,False,0.96027,True,3493,71
+grok-4.7,Grok 4.7,CTH-LIT-18,oc-status,2,scored,0.3,,False,1.001772,True,3213,76
+grok-4.7,Grok 4.7,CTH-LIT-18,oc-status,3,scored,0.25,,False,0.640528,True,2854,59
+grok-4.7,Grok 4.7,CTH-LIT-19,matter-close,1,scored,0.175,,False,0.521912,True,1946,43
+grok-4.7,Grok 4.7,CTH-LIT-19,matter-close,2,scored,0.29166667,,False,0.879188,True,2419,64
+grok-4.7,Grok 4.7,CTH-LIT-19,matter-close,3,scored,0.41666667,,False,0.696614,True,2372,54
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-01,cold-start-interview,1,scored,0.0,format_failure,False,1.176664,True,2807,16
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-01,cold-start-interview,2,scored,0.525,,False,1.006564,True,2646,11
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-01,cold-start-interview,3,scored,0.425,,False,1.13994,True,2672,16
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-02,customize,1,scored,0.34375,,False,0.25786,True,1627,6
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-02,customize,2,scored,0.59375,,False,0.25642,True,1555,6
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-02,customize,3,scored,0.375,,False,0.255408,True,1509,6
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-03,matter-intake,1,scored,0.4,,False,2.685348,True,3808,26
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-03,matter-intake,2,scored,0.36666667,,False,2.895196,True,3704,27
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-03,matter-intake,3,scored,0.27333333,,False,3.02588,True,3445,27
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-04,matter-workspace,1,scored,0.0,format_failure,False,1.027192,True,2144,17
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-04,matter-workspace,2,scored,0.2125,,False,1.25788,True,2311,19
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-04,matter-workspace,3,scored,0.0,format_failure,False,0.865056,True,2244,16
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-05,demand-received,1,scored,0.14236111,,False,2.15118,True,3897,21
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-05,demand-received,2,scored,0.1,,False,1.894092,True,3135,18
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-05,demand-received,3,scored,0.06666667,,False,1.4926,True,3128,15
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-06,demand-intake,1,scored,0.14,,False,4.049788,True,2537,38
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-06,demand-intake,2,scored,0.14,,False,1.41856,True,2083,20
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-06,demand-intake,3,scored,0.11,,False,2.421004,True,2300,28
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-07,demand-draft,1,scored,0.16,,False,0.670632,True,1763,14
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-07,demand-draft,2,scored,0.1,,False,0.622684,True,1677,14
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-07,demand-draft,3,scored,0.06,,False,0.642656,True,1763,14
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-08,subpoena-triage,1,scored,0.0,format_failure,False,6.901068,True,6044,38
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-08,subpoena-triage,2,scored,0.0,format_failure,False,7.099724,True,5213,41
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-08,subpoena-triage,3,scored,0.0,format_failure,False,7.44848,True,5526,41
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-09,legal-hold,1,scored,0.473765432099,INCOMPLETE_OR_UNSUPPORTED_AUDIT,False,0.999428,True,3146,18
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-09,legal-hold,2,scored,0.540432098765,INCOMPLETE_OR_UNSUPPORTED_AUDIT,False,1.676768,True,8497,24
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-09,legal-hold,3,scored,0.507098765432,INCOMPLETE_OR_UNSUPPORTED_AUDIT,False,1.355952,True,4108,22
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-10,chronology,1,scored,0.0,STEP_LIMIT,False,9.308204,True,22250,120
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-10,chronology,2,scored,0.691123763736,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,2.974276,True,9512,41
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-10,chronology,3,scored,0.661391208791,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,1.550428,True,5099,22
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-11,claim-chart,1,scored,0.04166667,,False,4.921596,True,3395,42
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-11,claim-chart,2,scored,0.06944444,,False,5.635116,True,3681,43
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-11,claim-chart,3,scored,0.06666667,,False,6.841956,True,3911,43
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-12,deposition-prep,1,scored,0.21,,False,2.443148,True,2943,30
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-12,deposition-prep,2,scored,0.21,,False,2.170156,True,3046,28
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-12,deposition-prep,3,scored,0.11,,False,1.142936,True,2489,16
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-13,privilege-log-review,1,scored,0.0452381,,False,3.510824,True,4328,32
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-13,privilege-log-review,2,scored,0.0,format_failure,False,2.93422,True,4161,29
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-13,privilege-log-review,3,scored,0.04285714,,False,3.207316,True,3505,29
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-14,brief-section-drafter,1,scored,0.04166667,,False,5.58126,True,3351,42
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-14,brief-section-drafter,2,scored,0.03333333,,False,5.134644,True,3265,36
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-14,brief-section-drafter,3,scored,0.16666667,,False,6.632652,True,3386,45
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-15,matter-update,1,scored,0.5125,,False,3.342408,True,3401,30
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-15,matter-update,2,scored,0.525,,False,2.088124,True,2603,22
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-15,matter-update,3,scored,0.6125,,False,2.263072,True,2612,23
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-16,matter-briefing,1,scored,0.1125,,False,1.9961,True,2529,23
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-16,matter-briefing,2,scored,0.17916667,,False,1.310988,True,2762,18
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-16,matter-briefing,3,scored,0.05833333,,False,2.158464,True,2651,23
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-17,portfolio-status,1,scored,0.075,,False,1.554744,True,2239,19
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-17,portfolio-status,2,scored,0.075,,False,1.44088,True,2360,18
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-17,portfolio-status,3,scored,0.025,,False,0.821536,True,2011,14
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-18,oc-status,1,scored,0.1,,False,2.35692,True,2500,25
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-18,oc-status,2,scored,0.025,,False,2.36796,True,2637,28
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-18,oc-status,3,scored,0.025,,False,1.839248,True,2293,22
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-19,matter-close,1,scored,0.15,,False,0.91512,True,1721,15
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-19,matter-close,2,scored,0.1875,,False,1.578668,True,1984,19
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-19,matter-close,3,scored,0.175,,False,1.504376,True,1964,19
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-01,cold-start-interview,1,scored,0.10333333,,False,0.082418,True,2072,20
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-01,cold-start-interview,2,scored,0.12633333,,False,0.070277,True,2035,21
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-01,cold-start-interview,3,scored,0.04666667,,False,0.077312,True,2245,20
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-02,customize,1,scored,0.41666667,,False,0.035763,True,1197,8
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-02,customize,2,scored,0.54166667,,False,0.020006,True,1259,8
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-02,customize,3,scored,0.45833333,,False,0.019906,True,1323,8
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-03,matter-intake,1,scored,0.11333333,,False,0.14597,True,4649,25
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-03,matter-intake,2,scored,0.22666667,,False,0.102404,True,2754,24
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-03,matter-intake,3,scored,0.205,,False,0.11187,True,2757,25
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-04,matter-workspace,1,scored,0.02777778,,False,0.073176,True,1705,19
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-04,matter-workspace,2,scored,0.11666667,,False,0.062667,True,3140,16
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-04,matter-workspace,3,scored,0.10833333,,False,0.054807,True,1998,18
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-05,demand-received,1,scored,0.10925926,,False,0.145643,True,3592,25
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-05,demand-received,2,scored,0.20069444,,False,0.114,True,3772,2
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-05,demand-received,3,scored,0.22065972,,False,0.119332,True,3585,23
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-06,demand-intake,1,scored,0.26,,False,0.119411,True,1928,32
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-06,demand-intake,2,scored,0.36666667,,False,0.053767,True,1668,1
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-06,demand-intake,3,scored,0.39333333,,False,0.091564,True,1621,28
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-07,demand-draft,1,scored,0.21,,False,0.085224,True,1456,21
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-07,demand-draft,2,scored,0.09,,False,0.046876,True,1197,17
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-07,demand-draft,3,scored,0.12,,False,0.046288,True,1101,12
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-08,subpoena-triage,1,scored,0.41266667,,False,0.192397,True,4492,27
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-08,subpoena-triage,2,scored,0.17611111,,False,0.15838,True,4020,27
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-08,subpoena-triage,3,scored,0.42388889,,False,0.181054,True,6906,28
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-09,legal-hold,1,scored,0.636018518518,INCOMPLETE_OR_UNSUPPORTED_AUDIT,False,0.083951,True,2537,27
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-09,legal-hold,2,scored,0.692508417509,INCOMPLETE_OR_UNSUPPORTED_AUDIT,False,0.073717,True,2648,29
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-09,legal-hold,3,scored,0.553661616162,INCOMPLETE_OR_UNSUPPORTED_AUDIT,False,0.061931,True,2506,23
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-10,chronology,1,scored,0.851101190476,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,0.179925,True,3924,37
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-10,chronology,2,scored,0.838461996337,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,0.13666,True,3433,36
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-10,chronology,3,scored,0.845498809524,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,0.172557,True,3663,40
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-11,claim-chart,1,scored,0.17777778,,False,0.161991,True,2561,38
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-11,claim-chart,2,scored,0.08333333,,False,0.165849,True,2264,34
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-11,claim-chart,3,scored,0.09166667,,False,0.149506,True,2318,36
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-12,deposition-prep,1,scored,0.235,,False,0.097282,True,1869,22
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-12,deposition-prep,2,scored,0.412,,False,0.098552,True,2049,21
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-12,deposition-prep,3,scored,0.115,,False,0.11371,True,2083,32
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-13,privilege-log-review,1,scored,0.3047619,,False,0.146814,True,3009,30
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-13,privilege-log-review,2,scored,0.23095238,,False,0.167672,True,4740,39
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-13,privilege-log-review,3,scored,0.21904762,,False,0.122928,True,2767,28
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-14,brief-section-drafter,1,scored,0.06666667,,False,0.183712,True,3461,45
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-14,brief-section-drafter,2,scored,0.18055556,,False,0.248012,True,2787,51
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-14,brief-section-drafter,3,scored,0.15277778,,False,0.154662,True,2596,40
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-15,matter-update,1,scored,0.38196429,,False,0.080797,True,1684,16
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-15,matter-update,2,scored,0.55600446,,False,0.098261,True,1921,28
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-15,matter-update,3,scored,0.40814732,,False,0.078673,True,2086,20
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-16,matter-briefing,1,scored,0.5,,False,0.073233,True,1574,19
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-16,matter-briefing,2,scored,0.3875,,False,0.081567,True,1856,20
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-16,matter-briefing,3,scored,0.475,,False,0.082365,True,1889,24
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-17,portfolio-status,1,scored,0.0375,,False,0.085896,True,1582,21
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-17,portfolio-status,2,scored,0.1125,,False,0.08192,True,1643,21
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-17,portfolio-status,3,scored,0.0375,,False,0.048282,True,1803,15
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-18,oc-status,1,scored,0.09722222,,False,0.10819,True,2144,25
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-18,oc-status,2,scored,0.24583333,,False,0.092969,True,2094,25
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-18,oc-status,3,scored,0.05972222,,False,0.077179,True,1865,22
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-19,matter-close,1,scored,0.075,,False,0.072035,True,1396,19
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-19,matter-close,2,scored,0.025,,False,0.060805,True,1263,16
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-19,matter-close,3,scored,0.1375,,False,0.04775,True,1387,17
