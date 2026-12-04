@@ -1,0 +1,440 @@
+{
+  "benchmark": "Frontier Legal \u2014 Cascade Timber litigation skills (3 task families)",
+  "tasks": [
+    "CTH-LIT-10",
+    "CTH-LIT-13",
+    "CTH-LIT-16"
+  ],
+  "skills": {
+    "CTH-LIT-01": "cold-start-interview",
+    "CTH-LIT-02": "customize",
+    "CTH-LIT-03": "matter-intake",
+    "CTH-LIT-04": "matter-workspace",
+    "CTH-LIT-05": "demand-received",
+    "CTH-LIT-06": "demand-intake",
+    "CTH-LIT-07": "demand-draft",
+    "CTH-LIT-08": "subpoena-triage",
+    "CTH-LIT-09": "legal-hold",
+    "CTH-LIT-10": "chronology",
+    "CTH-LIT-11": "claim-chart",
+    "CTH-LIT-12": "deposition-prep",
+    "CTH-LIT-13": "privilege-log-review",
+    "CTH-LIT-14": "brief-section-drafter",
+    "CTH-LIT-15": "matter-update",
+    "CTH-LIT-16": "matter-briefing",
+    "CTH-LIT-17": "portfolio-status",
+    "CTH-LIT-18": "oc-status",
+    "CTH-LIT-19": "matter-close"
+  },
+  "settings": {
+    "reasoning_effort": "high",
+    "max_output_tokens": 32768,
+    "episode_output_tokens": 131072,
+    "request_timeout_seconds": 900,
+    "provider_fallbacks": false
+  },
+  "started": "2026-12-04T07:45:54.269939+00:00",
+  "finished": "2026-12-04T09:33:54.545440+00:00",
+  "budget_usd": 200.0,
+  "key_spend_usd": 94.18975520000004,
+  "runs_per_task": 3,
+  "models": [
+    {
+      "model": "gpt-6.2-astra",
+      "label": "GPT-6.2 Astra",
+      "openrouter_id": "openai/gpt-6.2-astra",
+      "episodes": 9,
+      "scored": 9,
+      "unscored_by_status": {},
+      "composite": 0.4601534333251111,
+      "observed_task_mean": 0.4601534333251111,
+      "strict_composite": 0.4601534333251111,
+      "mean_task_sd": 0.022798585518109562,
+      "min_episode": 0.20952381,
+      "max_episode": 0.858838873626,
+      "full_passes": 0,
+      "zero_scores": 0,
+      "schema_failures": 0,
+      "task_wins": 1,
+      "cost_usd": 14.53,
+      "cost_per_episode_usd": 1.614,
+      "mean_steps": 75.44444444444444,
+      "per_task": {
+        "CTH-LIT-10": {
+          "mean": 0.8359464133086667,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.020605066333645578
+        },
+        "CTH-LIT-13": {
+          "mean": 0.21722222,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.007207378276814672
+        },
+        "CTH-LIT-16": {
+          "mean": 0.32729166666666665,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.04058331194386843
+        }
+      },
+      "strict_composite_ci95": [
+        0.21820105555555555,
+        0.8346987942611112
+      ],
+      "gaps": {
+        "grok-4.7": {
+          "mean": 0.28748208915382945,
+          "ci95": [
+            0.15052452071622224,
+            0.46910855644266675
+          ],
+          "p_greater": 1.0
+        },
+        "gemini-4-carbon": {
+          "mean": 0.4631642984182236,
+          "ci95": [
+            0.21820105555555555,
+            0.8346987942611112
+          ],
+          "p_greater": 1.0
+        },
+        "gpt-6.2-sol": {
+          "mean": 0.024905605633760146,
+          "ci95": [
+            -0.0335670079,
+            0.08702160444444446
+          ],
+          "p_greater": 0.7824
+        },
+        "claude-opus-5.5": {
+          "mean": 0.002996279715112912,
+          "ci95": [
+            -0.09604166666666669,
+            0.12920634555555555
+          ],
+          "p_greater": 0.4912
+        }
+      }
+    },
+    {
+      "model": "claude-opus-5.5",
+      "label": "Claude Opus 5.5",
+      "openrouter_id": "anthropic/claude-opus-5.5",
+      "episodes": 9,
+      "scored": 9,
+      "unscored_by_status": {},
+      "composite": 0.45679199242566665,
+      "observed_task_mean": 0.45679199242566665,
+      "strict_composite": 0.45679199242566665,
+      "mean_task_sd": 0.07656131587591336,
+      "min_episode": 0.0,
+      "max_episode": 0.873063186813,
+      "full_passes": 0,
+      "zero_scores": 2,
+      "schema_failures": 2,
+      "task_wins": 1,
+      "cost_usd": 46.05,
+      "cost_per_episode_usd": 5.117,
+      "mean_steps": 38.55555555555556,
+      "per_task": {
+        "CTH-LIT-10": {
+          "mean": 0.8562688339436666,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.015026335587915066
+        },
+        "CTH-LIT-13": {
+          "mean": 0.09119047666666667,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.15794653875309086
+        },
+        "CTH-LIT-16": {
+          "mean": 0.42291666666666666,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.056711073286734165
+        }
+      },
+      "strict_composite_ci95": [
+        0.12158730222222223,
+        0.854728215303111
+      ],
+      "gaps": {
+        "gpt-6.2-astra": {
+          "mean": -0.002996279715112912,
+          "ci95": [
+            -0.12920634555555555,
+            0.09604166666666669
+          ],
+          "p_greater": 0.5088
+        },
+        "grok-4.7": {
+          "mean": 0.28448580943871654,
+          "ci95": [
+            0.06079365111111112,
+            0.49771143671133333
+          ],
+          "p_greater": 0.9996
+        },
+        "gemini-4-carbon": {
+          "mean": 0.4601680187031107,
+          "ci95": [
+            0.12158730222222223,
+            0.854728215303111
+          ],
+          "p_greater": 0.9996
+        },
+        "gpt-6.2-sol": {
+          "mean": 0.02190932591864723,
+          "ci95": [
+            -0.07747149666666667,
+            0.13054783888888888
+          ],
+          "p_greater": 0.636
+        }
+      }
+    },
+    {
+      "model": "gpt-6.2-sol",
+      "label": "GPT-6.2 Sol",
+      "openrouter_id": "openai/gpt-6.2-sol",
+      "episodes": 9,
+      "scored": 9,
+      "unscored_by_status": {},
+      "composite": 0.435096890114,
+      "observed_task_mean": 0.435096890114,
+      "strict_composite": 0.435096890114,
+      "mean_task_sd": 0.054883268763602326,
+      "min_episode": 0.09404762,
+      "max_episode": 0.869485622711,
+      "full_passes": 0,
+      "zero_scores": 0,
+      "schema_failures": 0,
+      "task_wins": 1,
+      "cost_usd": 4.42,
+      "cost_per_episode_usd": 0.491,
+      "mean_steps": 73.44444444444444,
+      "per_task": {
+        "CTH-LIT-10": {
+          "mean": 0.862966880342,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.006060150283687566
+        },
+        "CTH-LIT-13": {
+          "mean": 0.14123582666666668,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.04109744746696117
+        },
+        "CTH-LIT-16": {
+          "mean": 0.3010879633333333,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.11749220854015824
+        }
+      },
+      "strict_composite_ci95": [
+        0.1476492811111111,
+        0.8624772385023334
+      ],
+      "gaps": {
+        "gpt-6.2-astra": {
+          "mean": -0.024905605633760146,
+          "ci95": [
+            -0.08702160444444446,
+            0.0335670079
+          ],
+          "p_greater": 0.2176
+        },
+        "grok-4.7": {
+          "mean": 0.2625764835200693,
+          "ci95": [
+            0.11812547222222222,
+            0.4614080793854444
+          ],
+          "p_greater": 1.0
+        },
+        "gemini-4-carbon": {
+          "mean": 0.4382586927844635,
+          "ci95": [
+            0.1476492811111111,
+            0.8624772385023334
+          ],
+          "p_greater": 1.0
+        },
+        "claude-opus-5.5": {
+          "mean": -0.02190932591864723,
+          "ci95": [
+            -0.13054783888888888,
+            0.07747149666666667
+          ],
+          "p_greater": 0.364
+        }
+      }
+    },
+    {
+      "model": "grok-4.7",
+      "label": "Grok 4.7",
+      "openrouter_id": "x-ai/grok-4.7",
+      "episodes": 9,
+      "scored": 9,
+      "unscored_by_status": {},
+      "composite": 0.17359773097277778,
+      "observed_task_mean": 0.17359773097277778,
+      "strict_composite": 0.17359773097277778,
+      "mean_task_sd": 0.15185173248084685,
+      "min_episode": 0.0,
+      "max_episode": 0.845309798535,
+      "full_passes": 0,
+      "zero_scores": 7,
+      "schema_failures": 2,
+      "task_wins": 0,
+      "cost_usd": 22.34,
+      "cost_per_episode_usd": 2.482,
+      "mean_steps": 105.55555555555556,
+      "per_task": {
+        "CTH-LIT-10": {
+          "mean": 0.5207931929183334,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.4555551974425406
+        },
+        "CTH-LIT-13": {
+          "mean": 0.0,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.0
+        },
+        "CTH-LIT-16": {
+          "mean": 0.0,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.0
+        }
+      },
+      "strict_composite_ci95": [
+        0.0,
+        0.5350420838422222
+      ],
+      "gaps": {
+        "gpt-6.2-astra": {
+          "mean": -0.28748208915382945,
+          "ci95": [
+            -0.46910855644266675,
+            -0.15052452071622224
+          ],
+          "p_greater": 0.0
+        },
+        "gemini-4-carbon": {
+          "mean": 0.17568220926439418,
+          "ci95": [
+            0.0,
+            0.5350420838422222
+          ],
+          "p_greater": 0.6941
+        },
+        "gpt-6.2-sol": {
+          "mean": -0.2625764835200693,
+          "ci95": [
+            -0.4614080793854444,
+            -0.11812547222222222
+          ],
+          "p_greater": 0.0
+        },
+        "claude-opus-5.5": {
+          "mean": -0.28448580943871654,
+          "ci95": [
+            -0.49771143671133333,
+            -0.06079365111111112
+          ],
+          "p_greater": 0.0
+        }
+      }
+    },
+    {
+      "model": "gemini-4-carbon",
+      "label": "Gemini 4 Carbon",
+      "openrouter_id": "google/gemini-4-carbon",
+      "episodes": 9,
+      "scored": 7,
+      "unscored_by_status": {
+        "provider_error": 2
+      },
+      "composite": 0.0,
+      "observed_task_mean": 0.0,
+      "strict_composite": 0.0,
+      "mean_task_sd": 0.0,
+      "min_episode": 0.0,
+      "max_episode": 0.0,
+      "full_passes": 0,
+      "zero_scores": 7,
+      "schema_failures": 0,
+      "task_wins": 0,
+      "cost_usd": 6.85,
+      "cost_per_episode_usd": 0.761,
+      "mean_steps": 67.11111111111111,
+      "per_task": {
+        "CTH-LIT-10": {
+          "mean": 0.0,
+          "scored": 3,
+          "episodes": 3,
+          "sd": 0.0
+        },
+        "CTH-LIT-13": {
+          "mean": 0.0,
+          "scored": 2,
+          "episodes": 3,
+          "sd": 0.0
+        },
+        "CTH-LIT-16": {
+          "mean": 0.0,
+          "scored": 2,
+          "episodes": 3,
+          "sd": 0.0
+        }
+      },
+      "strict_composite_ci95": [
+        0.0,
+        0.0
+      ],
+      "gaps": {
+        "gpt-6.2-astra": {
+          "mean": -0.4631642984182236,
+          "ci95": [
+            -0.8346987942611112,
+            -0.21820105555555555
+          ],
+          "p_greater": 0.0
+        },
+        "grok-4.7": {
+          "mean": -0.17568220926439418,
+          "ci95": [
+            -0.5350420838422222,
+            0.0
+          ],
+          "p_greater": 0.0
+        },
+        "gpt-6.2-sol": {
+          "mean": -0.4382586927844635,
+          "ci95": [
+            -0.8624772385023334,
+            -0.1476492811111111
+          ],
+          "p_greater": 0.0
+        },
+        "claude-opus-5.5": {
+          "mean": -0.4601680187031107,
+          "ci95": [
+            -0.854728215303111,
+            -0.12158730222222223
+          ],
+          "p_greater": 0.0
+        }
+      }
+    }
+  ]
+}

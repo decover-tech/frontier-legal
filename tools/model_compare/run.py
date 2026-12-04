@@ -7,6 +7,7 @@ reaches the cap, running episodes are terminated and nothing new starts.
 
     OPENROUTER_API_KEY=... python3 -m tools.model_compare.run --budget-usd 300
 
+Settings (reasoning effort, per-request token limit, request timeout) are fixed per output directory.
 Pick a subset with --models (keys of MODELS) and --tasks; the selection is stored in the
 output directory's state.json, which summarize and verify read back. When resuming, models
 or tasks passed explicitly are added to the stored selection.
@@ -57,8 +58,7 @@ def key_usage():
         return float(json.load(response)['data']['usage'])
 
 
-def command(model, task, directory):
-    s = SETTINGS
+def command(model, task, directory, s=SETTINGS):
     if task in LEGACY:
         return [sys.executable, '-m', LEGACY[task], '--model', 'openrouter:' + MODELS[model], '--output-dir', str(directory),
                 '--reasoning-effort', s['reasoning_effort'], '--max-output-tokens', str(s['max_output_tokens']),
@@ -93,6 +93,9 @@ def main(argv=None):
     parser.add_argument('--episode-wall-hours', type=float, default=3.0)
     parser.add_argument('--models', nargs='+', choices=list(MODELS), help=f'Default: {" ".join(DEFAULT_MODELS)}')
     parser.add_argument('--tasks', nargs='+', choices=TASKS, help='Default: all')
+    parser.add_argument('--reasoning-effort', choices=['low', 'medium', 'high'], help=f"Default: {SETTINGS['reasoning_effort']}")
+    parser.add_argument('--max-output-tokens', type=int, help=f"Per request. Default: {SETTINGS['max_output_tokens']}")
+    parser.add_argument('--request-timeout', type=int, help=f"Seconds per request. Default: {SETTINGS['request_timeout_seconds']}")
     parser.add_argument('--output', type=Path, default=ROOT / 'output/model_compare/2026-12')
     args = parser.parse_args(argv)
     if 'OPENROUTER_API_KEY' not in os.environ:
@@ -102,7 +105,14 @@ def main(argv=None):
     state = json.loads(state_path.read_text()) if state_path.exists() else {
         'started': datetime.now(timezone.utc).isoformat(), 'baseline_key_usage_usd': key_usage(),
         'budget_usd': args.budget_usd, 'models': {m: MODELS[m] for m in args.models or DEFAULT_MODELS},
-        'tasks': args.tasks or TASKS, 'settings': SETTINGS, 'rounds_started': 0, 'aborted': []}
+        'tasks': args.tasks or TASKS, 'rounds_started': 0, 'aborted': [],
+        'settings': {**SETTINGS, **({'reasoning_effort': args.reasoning_effort} if args.reasoning_effort else {}),
+                     **({'max_output_tokens': args.max_output_tokens} if args.max_output_tokens else {}),
+                     **({'request_timeout_seconds': args.request_timeout} if args.request_timeout else {})}}
+    if state_path.exists() and any((args.reasoning_effort and args.reasoning_effort != state['settings']['reasoning_effort'],
+                                    args.max_output_tokens and args.max_output_tokens != state['settings']['max_output_tokens'],
+                                    args.request_timeout and args.request_timeout != state['settings']['request_timeout_seconds'])):
+        parser.error('This output directory was started with different settings; use a new --output')
     added = [m for m in args.models or [] if m not in state['models']] + [t for t in args.tasks or [] if t not in state['tasks']]
     state['models'].update({m: MODELS[m] for m in args.models or [] if m not in state['models']})
     state['tasks'] += [t for t in args.tasks or [] if t not in state['tasks']]
@@ -164,7 +174,7 @@ def main(argv=None):
                     pending.pop(0)
                     d = episode_dir(out, m, t, rnd); d.mkdir(parents=True, exist_ok=True)
                     handle = (d / 'runner.log').open('w')
-                    proc = subprocess.Popen(command(m, t, d), cwd=ROOT, stdout=handle, stderr=subprocess.STDOUT)
+                    proc = subprocess.Popen(command(m, t, d, state['settings']), cwd=ROOT, stdout=handle, stderr=subprocess.STDOUT)
                     running[(m, t)] = (proc, time.monotonic(), handle)
                     log(f'start r{rnd} {m:16} {t} (running {len(running)}, pending {len(pending)})')
                     continue

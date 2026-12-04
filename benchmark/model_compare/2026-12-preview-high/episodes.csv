@@ -1,0 +1,46 @@
+model,label,task_id,skill,run,status,reward,terminal_error,passed,cost_usd,cost_complete,output_tokens,steps
+gpt-6.2-astra,GPT-6.2 Astra,CTH-LIT-10,chronology,1,scored,0.858838873626,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,1.927416,True,9822,94
+gpt-6.2-astra,GPT-6.2 Astra,CTH-LIT-10,chronology,2,scored,0.830114468864,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,2.113377,True,9251,99
+gpt-6.2-astra,GPT-6.2 Astra,CTH-LIT-10,chronology,3,scored,0.818885897436,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,2.345856,True,10314,95
+gpt-6.2-astra,GPT-6.2 Astra,CTH-LIT-13,privilege-log-review,1,scored,0.20952381,,False,1.788993,True,7763,77
+gpt-6.2-astra,GPT-6.2 Astra,CTH-LIT-13,privilege-log-review,2,scored,0.22380952,,False,1.568754,True,6074,78
+gpt-6.2-astra,GPT-6.2 Astra,CTH-LIT-13,privilege-log-review,3,scored,0.21833333,,False,1.947724,True,7002,85
+gpt-6.2-astra,GPT-6.2 Astra,CTH-LIT-16,matter-briefing,1,scored,0.3175,,False,1.14408,True,3648,60
+gpt-6.2-astra,GPT-6.2 Astra,CTH-LIT-16,matter-briefing,2,scored,0.2925,,False,0.773545,True,3369,45
+gpt-6.2-astra,GPT-6.2 Astra,CTH-LIT-16,matter-briefing,3,scored,0.371875,,False,0.919738,True,3073,46
+grok-4.7,Grok 4.7,CTH-LIT-10,chronology,1,scored,0.0,STEP_LIMIT,False,2.50883,True,6912,120
+grok-4.7,Grok 4.7,CTH-LIT-10,chronology,2,scored,0.71706978022,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,2.57836,True,10287,116
+grok-4.7,Grok 4.7,CTH-LIT-10,chronology,3,scored,0.845309798535,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,2.60572,True,10226,120
+grok-4.7,Grok 4.7,CTH-LIT-13,privilege-log-review,1,scored,0.0,format_failure,False,1.947954,True,39710,75
+grok-4.7,Grok 4.7,CTH-LIT-13,privilege-log-review,2,scored,0.0,format_failure,False,1.916152,True,5160,90
+grok-4.7,Grok 4.7,CTH-LIT-13,privilege-log-review,3,scored,0.0,step_budget_exceeded,False,2.65447,True,2747,120
+grok-4.7,Grok 4.7,CTH-LIT-16,matter-briefing,1,scored,0.0,observation_budget_exceeded,False,3.451204,True,34854,95
+grok-4.7,Grok 4.7,CTH-LIT-16,matter-briefing,2,scored,0.0,observation_budget_exceeded,False,2.11993,True,1900,94
+grok-4.7,Grok 4.7,CTH-LIT-16,matter-briefing,3,scored,0.0,step_budget_exceeded,False,2.55613,True,3467,120
+gemini-4-carbon,Gemini 4 Carbon,CTH-LIT-10,chronology,1,scored,0.0,OBSERVATION_LIMIT,False,2.068973,True,4289,100
+gemini-4-carbon,Gemini 4 Carbon,CTH-LIT-10,chronology,2,scored,0.0,OBSERVATION_LIMIT,False,2.059422,True,4704,102
+gemini-4-carbon,Gemini 4 Carbon,CTH-LIT-10,chronology,3,scored,0.0,OBSERVATION_LIMIT,False,2.559933,True,4800,113
+gemini-4-carbon,Gemini 4 Carbon,CTH-LIT-13,privilege-log-review,1,provider_error,,,False,0.0,False,0,3
+gemini-4-carbon,Gemini 4 Carbon,CTH-LIT-13,privilege-log-review,2,scored,0.0,observation_budget_exceeded,False,0.0,True,0,66
+gemini-4-carbon,Gemini 4 Carbon,CTH-LIT-13,privilege-log-review,3,scored,0.0,observation_budget_exceeded,False,0.0,True,0,67
+gemini-4-carbon,Gemini 4 Carbon,CTH-LIT-16,matter-briefing,1,scored,0.0,observation_budget_exceeded,False,0.077316,True,173,67
+gemini-4-carbon,Gemini 4 Carbon,CTH-LIT-16,matter-briefing,2,provider_error,,,False,0.030104,False,128,3
+gemini-4-carbon,Gemini 4 Carbon,CTH-LIT-16,matter-briefing,3,scored,0.0,observation_budget_exceeded,False,0.05435,True,123,83
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-10,chronology,1,scored,0.869485622711,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,0.684263,True,14805,90
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-10,chronology,2,scored,0.857504120879,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,0.545581,True,14690,76
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-10,chronology,3,scored,0.861910897436,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,0.610123,True,14411,83
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-13,privilege-log-review,1,scored,0.16918367,,False,0.523862,True,9600,80
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-13,privilege-log-review,2,scored,0.16047619,,False,0.519022,True,9925,80
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-13,privilege-log-review,3,scored,0.09404762,,False,0.515568,True,8762,79
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-16,matter-briefing,1,scored,0.4075,,False,0.43774,True,4602,70
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-16,matter-briefing,2,scored,0.32076389,,False,0.28313,True,4965,50
+gpt-6.2-sol,GPT-6.2 Sol,CTH-LIT-16,matter-briefing,3,scored,0.175,,False,0.302962,True,4473,53
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-10,chronology,1,scored,0.851646978022,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,4.127504,True,10849,36
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-10,chronology,2,scored,0.844096336996,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,5.261888,True,12245,41
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-10,chronology,3,scored,0.873063186813,INCOMPLETE_OR_UNSUPPORTED_CHRONOLOGY,False,5.18884,True,11485,41
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-13,privilege-log-review,1,scored,0.0,format_failure,False,8.433316,True,9125,53
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-13,privilege-log-review,2,scored,0.0,format_failure,False,5.154532,True,8166,39
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-13,privilege-log-review,3,scored,0.27357143,,False,6.383132,True,9629,44
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-16,matter-briefing,1,scored,0.475,,False,3.524452,True,5383,30
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-16,matter-briefing,2,scored,0.43125,,False,4.027352,True,6331,33
+claude-opus-5.5,Claude Opus 5.5,CTH-LIT-16,matter-briefing,3,scored,0.3625,,False,3.94816,True,5682,30

@@ -36,7 +36,8 @@ Built by [DecoverAI](https://github.com/decover-tech).
 
 - **[Dec 3, 2026]** 👀 **Sneak preview**: the newest models on 3 of the 19 litigation tasks.
   GPT-6.2 Astra leads the new entrants at **41.5%**; Gemini 4 Neon and Hydrogen couldn't
-  complete a turn in this harness, and Claude Fable 5.2 wasn't run.
+  finish an episode in this harness, and Claude Fable 5.2 wasn't run. At high reasoning effort,
+  Astra, Claude Opus 5.5 and GPT-6.2 Sol tie at about **45%**; Opus gains 26 points.
   [Preview →](#december-2026-preview-newest-models-on-3-tasks)
 - **[Dec 2, 2026]** 🏆 **New leaderboard**: GPT-6.2 Sol, Grok 4.7 and Claude Opus 5.5 on all
   19 litigation skill families × 3 runs, 171 episodes, all replay-verified. GPT-6.2 Sol leads at
@@ -142,6 +143,65 @@ beat Sol on these tasks.
     --output output/model_compare/2026-12-preview
   python3 -m tools.model_compare.summarize --output output/model_compare/2026-12-preview --publish benchmark/model_compare/2026-12-preview
   python3 -m tools.model_compare.verify --output output/model_compare/2026-12-preview --publish benchmark/model_compare/2026-12-preview
+  ```
+
+</details>
+
+#### Low vs high reasoning effort
+
+The same three tasks and 3 runs per task, rerun on December 4, 2026 at **high** reasoning
+effort. The low-effort column is the preview above for Astra, Grok and Carbon, and the
+December 2 leaderboard for Sol and Opus.
+
+| Model | Low effort | High effort | Change | Chronology | Privilege log | Matter briefing | Cost / run (low → high) | Total cost (high) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| GPT-6.2 Astra | 41.5% | **46.0%** | +4.5 | 83.6% | 21.7% | 32.7% | $0.61 → $1.61 | $14.53 |
+| Claude Opus 5.5 | 19.9% | **45.7%** | +25.8 | 85.6% | 9.1% | 42.3% | $3.22 → $5.12 | $46.05 |
+| GPT-6.2 Sol | 51.7% | **43.5%** | −8.2 | 86.3% | 14.1% | 30.1% | $0.13 → $0.49 | $4.42 |
+| Grok 4.7 | 26.5% | **17.4%** | −9.1 | 52.1% | 0.0% | 0.0% | $0.76 → $2.48 | $22.34 |
+| Gemini 4 Carbon | 14.6% | **0.0%** | −14.6 | 0.0% | 0.0% | 0.0% | $1.00 → $0.76 | $6.85 |
+
+The task columns are high-effort results.
+
+- **Astra, Opus and Sol tie at high effort.** Their pairwise gaps are within ±2.5 points and
+  every 95% interval spans zero. All three clearly beat Grok and Carbon.
+- **Opus gains the most.** Chronology rises from 45% to 86% and matter briefing from 12% to 42%,
+  for about 1.6× the cost per run.
+- **More effort isn't always better.** Sol scores lower at high effort, at 3.8× the cost.
+  Grok and Carbon read more documents, then run into each task's committed step or observation
+  limits and score 0. Carbon hit an observation limit in all 7 of its scored episodes, and Grok
+  hit a step or observation limit in 5 of 9.
+- **Privilege-log review stays hard** for every model: 22% at best. Grok and Opus each failed
+  its answer schema in 2 of 3 runs, which scores 0.
+- With 3 runs on 3 tasks, single runs swing by 30+ points, and the low-to-high change for each
+  model has not been tested for significance.
+
+<details>
+<summary><b>Settings, spend and reproduction (high effort)</b></summary>
+
+<br>
+
+- **Settings:** reasoning effort `high`. Two limits were raised so that longer reasoning isn't
+  cut off: per-request output tokens from 16,384 to 32,768, and the per-request timeout from
+  300 s to 900 s. The episode token budget (131,072) and each task's step and observation
+  limits are unchanged.
+- **Spend:** capped at $200, estimated at about $100 beforehand. OpenRouter key spend was
+  **$94.19**, all attributed to episodes.
+- **Unscored:** two Gemini 4 Carbon episodes ended when OpenRouter returned an invalid
+  response; they count as 0.
+- **Verification:** all 43 scored episodes replay exactly (3,235 transitions, no API calls).
+- **Artifacts:** [`LEADERBOARD.md`](benchmark/model_compare/2026-12-preview-high/LEADERBOARD.md),
+  [`episodes.csv`](benchmark/model_compare/2026-12-preview-high/episodes.csv) and
+  [`replay_verification.json`](benchmark/model_compare/2026-12-preview-high/replay_verification.json).
+- **Reproduce:**
+
+  ```sh
+  OPENROUTER_API_KEY=... python3 -m tools.model_compare.run \
+    --models gpt-6.2-astra grok-4.7 gemini-4-carbon gpt-6.2-sol claude-opus-5.5 \
+    --tasks CTH-LIT-10 CTH-LIT-13 CTH-LIT-16 --reasoning-effort high --max-output-tokens 32768 \
+    --request-timeout 900 --budget-usd 200 --max-rounds 3 --output output/model_compare/2026-12-preview-high
+  python3 -m tools.model_compare.summarize --output output/model_compare/2026-12-preview-high --publish benchmark/model_compare/2026-12-preview-high
+  python3 -m tools.model_compare.verify --output output/model_compare/2026-12-preview-high --publish benchmark/model_compare/2026-12-preview-high
   ```
 
 </details>
