@@ -1,0 +1,27 @@
+# gitleaks config for .github/workflows/secrets.yml and the pre-commit hook.
+# Org standard (decover-tech/infra docs/secrets.md): no secret value is ever
+# committed; values live in AWS Secrets Manager.
+#
+# Before allowlisting anything, make sure the value is NOT a credential (a doc
+# example, a test fixture, or a value that is public by design) and say why in
+# a comment. Never allowlist a real credential: rotate it instead.
+[extend]
+useDefault = true
+
+# Passwords inside connection strings (postgres://user:pw@host, redis, amqp,
+# mongodb, mysql). The default rules miss these; this is how a prod database
+# password ended up in a ConfigMap. Local/placeholder passwords are allowed below.
+[[rules]]
+id = "connection-string-password"
+description = "Password embedded in a database/broker connection URL"
+regex = '''(?i)\b(?:postgres(?:ql)?(?:\+[a-z0-9]+)?|mysql(?:\+[a-z0-9]+)?|mongodb(?:\+srv)?|rediss?|amqps?)://[^:/@\s"'`]+:([^@\s"'`$<{}]{6,})@'''
+secretGroup = 1
+entropy = 2.5
+keywords = ["postgres", "postgresql", "mysql", "mongodb", "redis", "amqp"]
+  [[rules.allowlists]]
+  description = "Local-only hosts and obvious placeholders"
+  regexTarget = "line"
+  regexes = [
+    '''://[^:/@\s]+:[^@\s]*@(localhost|127\.0\.0\.1|0\.0\.0\.0|host\.docker\.internal|postgres|postgres-service|db|redis|rabbitmq|minio)(:\d+)?[/"'\s]''',
+    '''(?i)://[^:/@\s]+:(password|passwd|changeme|example|placeholder|secret|test|dummy|guest|xxx+|\*+)@''',
+  ]

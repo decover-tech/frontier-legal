@@ -17,3 +17,26 @@ __pycache__/
 output/rlvr/
 output/litigation_skills/
 output/model_compare/
+
+# --- Secrets: never commit these (org standard, infra docs/secrets.md) ---
+.env
+.env.*
+!.env.example
+!.env.sample
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+*.tfstate
+*.tfstate.*
+*.auto.tfvars
+.terraform/
+kubeconfig*
+credentials.json
+service-account*.json
+*-sa-key.json
+.pypirc
